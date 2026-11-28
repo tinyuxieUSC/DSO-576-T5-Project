@@ -24,7 +24,7 @@ detail(row, versions, weeks, sensitivity)
 '''
 
 
-def test_detail_flags_small_groups_and_keeps_their_values():
+def test_detail_hides_small_group_coverage_and_keeps_counts():
     app = AppTest.from_string(SOURCE).run()
     assert not app.exception
     tables = [element.value for element in app.dataframe]
@@ -32,9 +32,11 @@ def test_detail_flags_small_groups_and_keeps_their_values():
     assert len(annotated) == 3  # version summary, full versions, weekly evidence
     for table in annotated:
         small = table.total_listens.between(1, 4)
-        assert table.loc[small, 'coverage_note'].str.contains('Very few listens').all()
-        assert table.loc[small, 'coverage'].eq(1.0).all()
+        assert table.loc[small, 'coverage_note'].str.contains('hidden').all()
+        assert table.loc[small, 'coverage'].isna().all()
+        assert table.loc[small, 'total_listens'].notna().all()
         assert table.loc[table.total_listens.ge(5), 'coverage_note'].eq('').all()
+        assert table.loc[table.total_listens.ge(5), 'coverage'].eq(1.0).all()
     weekly = annotated[-1]
     assert weekly.loc[weekly.total_listens.isna(), 'coverage_note'].eq('').all()
     assert weekly.loc[weekly.total_listens.isna(), 'coverage'].isna().all()
@@ -48,4 +50,4 @@ def test_weekly_coverage_shows_denominator_and_warning_in_tooltip():
     tooltip = specification['vconcat'][1]['encoding']['tooltip']
     fields = {entry['field'] for entry in tooltip}
     assert {'week_start', 'coverage', 'total_listens', 'coverage_note'} <= fields
-    assert any('Fewer than 5 listens' in caption.value for caption in app.caption)
+    assert any('Coverage is hidden' in caption.value for caption in app.caption)
