@@ -26,7 +26,7 @@ METADATA_COLUMNS = {'mode','fingerprint','playback_start','playback_end','source
 
 SMALL_GROUP_MINIMUM = 5
 SMALL_GROUP_EXPLANATION = (
-    'Fewer than 5 listens: interpret this coverage cautiously. A single listen can change it sharply. '
+    'Coverage is hidden for groups with fewer than 5 listens because a single listen can change it sharply. '
     'This warning is a display rule, not a statistical confidence threshold.')
 
 
@@ -34,7 +34,8 @@ def coverage_evidence(table):
     result = table.copy()
     result['coverage_note'] = ''
     small = result.total_listens.ge(0) & result.total_listens.lt(SMALL_GROUP_MINIMUM)
-    result.loc[small, 'coverage_note'] = 'Very few listens (under 5)'
+    result.loc[small, 'coverage'] = float('nan')
+    result.loc[small, 'coverage_note'] = 'Coverage hidden (under 5 listens)'
     return result
 
 
@@ -173,7 +174,7 @@ def detail(row,versions,weeks,sensitivity,distribution=None,scope=None):
         plot = weeks.copy()
         plot['week_start'] = pd.to_datetime(plot.week_start)
         # Segment IDs prohibit line interpolation across unavailable weeks.
-        plot['segment'] = plot.total_listens.isna().cumsum().astype(str)
+        plot['segment'] = plot.coverage.isna().cumsum().astype(str)
         base = alt.Chart(plot).encode(x=alt.X('week_start:T',title='UTC week beginning Monday'))
         counts = base.transform_fold(['total_listens','missing_recording_mbid'],as_=['measure','listens']).mark_bar().encode(
             y=alt.Y('listens:Q',title='Observed listens'),xOffset='measure:N',color='measure:N',
