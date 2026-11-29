@@ -24,6 +24,21 @@ METADATA_COLUMNS = {'mode','fingerprint','playback_start','playback_end','source
                     'limitations','account_counts_note','warnings','version_evidence','comparison_clients'}
 
 
+SMALL_GROUP_MINIMUM = 5
+SMALL_GROUP_EXPLANATION = (
+    'Coverage is hidden for groups with fewer than 5 listens because a single listen can change it sharply. '
+    'This warning is a display rule, not a statistical confidence threshold.')
+
+
+def coverage_evidence(table):
+    result = table.copy()
+    result['coverage_note'] = ''
+    small = result.total_listens.ge(0) & result.total_listens.lt(SMALL_GROUP_MINIMUM)
+    result.loc[small, 'coverage'] = float('nan')
+    result.loc[small, 'coverage_note'] = 'Coverage hidden (under 5 listens)'
+    return result
+
+
 def export_table(table, metadata):
     # Deliberately discard every column outside the contract, including unexpected identifiers.
     out = table[[c for c in table.columns if c in PUBLIC_COLUMNS]].copy()
@@ -50,6 +65,7 @@ def briefing_markdown(table, metadata):
 
 def table_config():
     return {'coverage':st.column_config.NumberColumn('Coverage',format='percent',step=0.000001,width='small'),
+            'coverage_note':st.column_config.TextColumn('Coverage caution'),
             'score':st.column_config.NumberColumn('Score',format='%.3f'),
             'target_coverage':st.column_config.NumberColumn('Target',format='percent',step=0.000001),
             'achieved_coverage':st.column_config.NumberColumn('Coverage after approximate additions',format='percent',step=0.000001),
@@ -140,26 +156,35 @@ def detail(row,versions,weeks,sensitivity,distribution=None,scope=None):
                                     'Two or more': distribution['multiple']}]), hide_index=True, width='stretch')
         st.caption('An account is counted once across the selected dates and versions. Events without a valid account key are excluded from this account distribution.')
     st.markdown('**Version evidence**')
+    versions = coverage_evidence(versions)
+    st.caption(SMALL_GROUP_EXPLANATION)
     known = 1-row['unknown_version_listens']/row['total_listens']
     st.caption(f'Known version share: {known:.1%}; unknown: {1-known:.1%}. Versions remain free text.')
     if len(versions):
         st.markdown('**Version gaps: largest first**')
         version_gaps = versions.sort_values(['missing_recording_mbid', 'client_version'], ascending=[False, True])
-        st.dataframe(version_gaps[['client_version', 'total_listens', 'missing_recording_mbid', 'coverage']],
+        st.dataframe(version_gaps[['client_version', 'total_listens', 'missing_recording_mbid', 'coverage', 'coverage_note']],
                      hide_index=True, width='stretch', column_config=table_config())
         st.caption('A reported version is not proof of a software defect, an installed-user count, or a verified release identity.')
     st.dataframe(versions,hide_index=True,width='stretch',column_config=table_config())
     if weeks is not None and len(weeks):
         st.markdown('**Weekly playback evidence**')
+        weeks = coverage_evidence(weeks)
+        st.caption(SMALL_GROUP_EXPLANATION)
         plot = weeks.copy()
         plot['week_start'] = pd.to_datetime(plot.week_start)
         # Segment IDs prohibit line interpolation across unavailable weeks.
-        plot['segment'] = plot.total_listens.isna().cumsum().astype(str)
+        plot['segment'] = plot.coverage.isna().cumsum().astype(str)
         base = alt.Chart(plot).encode(x=alt.X('week_start:T',title='UTC week beginning Monday'))
         counts = base.transform_fold(['total_listens','missing_recording_mbid'],as_=['measure','listens']).mark_bar().encode(
             y=alt.Y('listens:Q',title='Observed listens'),xOffset='measure:N',color='measure:N',
             tooltip=['week_start:T','measure:N','listens:Q','partial_week:N'])
-        cov = base.mark_line(point=True,color='#398b7d').encode(y=alt.Y('coverage:Q',axis=alt.Axis(format='%'),title='Coverage'),detail='segment:N')
+        cov = base.mark_line(point=True,color='#398b7d').encode(
+            y=alt.Y('coverage:Q',axis=alt.Axis(format='%'),title='Coverage'),detail='segment:N',
+            tooltip=[alt.Tooltip('week_start:T',title='Week'),
+                     alt.Tooltip('coverage:Q',title='Coverage',format='.1%'),
+                     alt.Tooltip('total_listens:Q',title='Listens',format=',.0f'),
+                     alt.Tooltip('coverage_note:N',title='Coverage caution')])
         st.altair_chart(alt.vconcat(counts,cov).resolve_scale(color='independent'),width='stretch')
         st.dataframe(weeks,hide_index=True,column_config=table_config(),width='stretch')
         st.caption('Unavailable weeks are gaps, not measured zero coverage. Edge weeks may be partial.')
