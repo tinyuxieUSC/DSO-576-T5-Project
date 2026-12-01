@@ -49,6 +49,32 @@ def test_app_interactions(monkeypatch):
     assert app.selectbox[0].value is None
 
 
+def test_filter_removals_are_explained_and_persist_across_reruns(monkeypatch):
+    monkeypatch.setattr(sys,'argv',['app.py'])
+    app=AppTest.from_file(Path('app.py').resolve(),default_timeout=30).run()
+    assert not app.exception
+    assert 'web scrobbler' in app.selectbox[0].options
+    assert 'listenbrainz' in app.multiselect[0].options
+
+    app.selectbox[0].select('web scrobbler').run()
+    app.multiselect[0].set_value(['web scrobbler','listenbrainz']).run()
+    assert not app.exception
+    app.number_input[0].set_value(400).run()
+
+    assert not app.exception
+    assert app.selectbox[0].value is None
+    assert app.multiselect[0].value == ['listenbrainz']
+    notice=' '.join(item.value for item in app.warning)
+    assert 'web scrobbler' in notice
+    assert 'Client detail and comparison' in notice
+    assert 'minimum 400 distinct accounts' in notice
+    assert 'Last shown: 166 distinct accounts' in notice
+
+    app.slider[0].set_value(25).run()
+    assert not app.exception
+    assert any('web scrobbler' in item.value for item in app.warning)
+
+
 def test_fixture_screens(monkeypatch,fixture_data):
     from datetime import date
     from types import SimpleNamespace

@@ -71,10 +71,37 @@ def main():
         return
     ranked=rank_clients(metrics,reach)
     choices=ranked.client.tolist()
-    if st.session_state.get('detail_client') not in choices:
+    removed={}
+    detail_client=st.session_state.get('detail_client')
+    if detail_client is not None and detail_client not in choices:
+        removed.setdefault(detail_client,set()).add('Client detail')
         st.session_state['detail_client']=None
     if 'comparison_clients' in st.session_state:
-        st.session_state['comparison_clients']=[c for c in st.session_state['comparison_clients'] if c in choices]
+        comparison_clients=st.session_state['comparison_clients']
+        for client in comparison_clients:
+            if client not in choices:
+                removed.setdefault(client,set()).add('comparison')
+        st.session_state['comparison_clients']=[c for c in comparison_clients if c in choices]
+    if removed:
+        previous_counts=st.session_state.get('_eligible_client_accounts',{})
+        criteria=(f'playback dates {query.start} to {query.end}; importer exclusion '
+                  f'{"on" if exclude else "off"}; minimum {minimum:,} distinct accounts')
+        notices=st.session_state.setdefault('_selection_filter_notices',[])
+        for client,locations in sorted(removed.items()):
+            places=' and '.join(sorted(locations))
+            last_count=previous_counts.get(client)
+            count_note=f' Last shown: {last_count:,} distinct accounts.' if last_count is not None else ''
+            notices.append(f'{client} was removed from {places} because it no longer meets the active filters '
+                           f'({criteria}).{count_note}')
+    st.session_state['_eligible_client_accounts']={
+        row.client:int(row.distinct_accounts) for row in ranked.itertuples(index=False)
+    }
+    notices=st.session_state.get('_selection_filter_notices',[])
+    if notices:
+        st.warning(' '.join(notices))
+        if st.button('Dismiss selection notice',key='dismiss_selection_filter_notice'):
+            st.session_state['_selection_filter_notices']=[]
+            st.rerun()
     with st.sidebar:
         selected=st.selectbox('Inspect a client',choices,index=None,placeholder='Select a candidate',key='detail_client')
         clients=st.multiselect('Compare two or three clients',choices,max_selections=3,key='comparison_clients')
