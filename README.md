@@ -8,12 +8,6 @@ A screening tool for a MetaBrainz outreach coordinator deciding which ListenBrai
 
 Start with the shortlist, inspect a client, compare two or three candidates, and download an aggregate evidence briefing. Approximate scenario additions, achieved coverage, and minimum additions to reach the selected target are separately labeled. The complete comparison export retains every selected candidate; the individual-client briefing remains available.
 
-## Submission status
-
-**Demo video:** The final-app recording is not yet available.
-
-**Validation:** `validation.pdf` is in the repository root, with four sections: Design, Cases, Numbers, Tests. Section 2 includes all five supplied cases: Nora, Morgan, Alex, Ana, and Rachel. The PDF is the MVP version and does not yet include all final-product evidence.
-
 ## Data used by the live app
 
 The live app uses all **21,276 events in the course's uniform random listens sample**, not the entire raw daily dump or the full ListenBrainz population. It retains the five fields required by this app, removes user names and unused columns, and consistently replaces positive account numbers with local surrogate integers. Event counts, timestamps, client/version labels, recording IDs, and equality-based reach counts are preserved. Pseudonymization is not a claim of anonymity.

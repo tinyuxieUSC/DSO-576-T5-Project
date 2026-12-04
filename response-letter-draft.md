@@ -28,7 +28,7 @@ This is a working document, not the final response letter. Open items and propos
 
 **R7.1: OPEN.** Record a new demo of the final live app, with its address bar shown, and include the actual video file as directed in the assignment. No final video is claimed here.
 
-**R8.1(a): OPEN.** Remove the remaining notes to the team from the final `validation.pdf` and README once all required files have been assembled.
+**R8.1(a): PARTIAL.** Removed the internal submission-status notes from README. The checked-in `validation.pdf` is still an MVP report and includes factual notes about evidence not yet available; replace and clean it when the final validation materials are assembled. Do not call R8.1(a) complete before that final PDF exists.
 
 **R8.1(b): COMPLETE.** The code uses exact decimal arithmetic with ties to even for approximate additions. Local regression tests pass, including the 7%-of-150 boundary (10 approximate additions; 11 minimum additions). On the live scenario comparison, Pano at a 1% target reports 5 approximate additions, 0.9615% achieved coverage, and 6 minimum additions; Navidrome already exceeds the target and reports zero. The current report's formula and Nora example agree with those results. The live sample does not contain the 7%-of-150 fixture, so that exact tie is verified by the local regression test.
 
