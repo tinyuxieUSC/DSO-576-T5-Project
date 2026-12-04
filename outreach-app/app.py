@@ -26,9 +26,21 @@ def detail_query(fingerprint,mode,query,client,grouping,budget,_data):
 def distribution_query(fingerprint,mode,query,client,budget,_data):
     return get_account_distribution(_data,query,client)
 
+@st.cache_resource(show_spinner="Preparing the demonstration sample…")
+def prepare_portable_sample(config_path, source_signature):
+    from outreach.prepare import prepare_data
+    return prepare_data(load_config(config_path, "sample"))
 
 def main():
     args=cli_args()
+    if args.config == 'config.toml' and not Path(args.config).exists():
+        cloud_config = Path(__file__).resolve().parent / 'config.cloud.toml'
+        if cloud_config.is_file():
+            config = load_config(cloud_config, 'sample')
+            watched = [config.path, Path(__file__).resolve().parent / 'outreach/data_rules.py', *config.inputs()]
+            signature = tuple((str(p), p.stat().st_size, p.stat().st_mtime_ns) for p in watched)
+            prepare_portable_sample(str(cloud_config), signature)
+            args.config, args.mode = str(cloud_config), 'sample'
     st.caption('METABRAINZ · OUTREACH PLANNING')
     st.title('Client metadata outreach prioritizer')
     st.write('Choose which observed ListenBrainz client maintainer to investigate first for better recording identifiers.')
