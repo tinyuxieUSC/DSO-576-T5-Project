@@ -46,11 +46,24 @@ def main():
         st.badge(f'{data.mode.upper()} DATA',color='blue' if data.mode=='sample' else 'green')
         dates=st.date_input('Inclusive UTC playback dates',value=(status.start,status.end),min_value=status.start,max_value=status.end)
         exclude=st.toggle('Exclude classified importers',value=d['exclude_importers'])
-        minimum=st.number_input('Minimum distinct accounts',min_value=d['minimum_accounts_floor'],value=max(d['minimum_accounts'],d['minimum_accounts_floor']),step=1)
+        floor=d['minimum_accounts_floor']
+        default_minimum=max(d['minimum_accounts'],floor)
+        if '_valid_minimum_accounts' not in st.session_state:
+            st.session_state['_valid_minimum_accounts']=default_minimum
+        requested_minimum=st.number_input('Minimum distinct accounts',min_value=0,value=default_minimum,step=1)
+        if requested_minimum < floor:
+            minimum=st.session_state['_valid_minimum_accounts']
+            minimum_error=f'Minimum distinct accounts must be at least {floor}. Keeping the previous valid minimum of {minimum:,}.'
+        else:
+            minimum=int(requested_minimum)
+            st.session_state['_valid_minimum_accounts']=minimum
+            minimum_error=None
         reach=st.slider('Affected-account reach weight (%)',0,100,round(d['reach_weight']*100))/100
         st.caption(f'Missing-ID volume weight: {1-reach:.0%}')
         target=st.slider('Scenario target coverage (%)',0,100,round(d['target_coverage']*100))/100
-        st.caption(f'Account floor: {d["minimum_accounts_floor"]}. This is not an anonymity guarantee.')
+        st.caption(f'Using minimum distinct accounts: {minimum:,}. Account floor: {floor}. This is not an anonymity guarantee.')
+    if minimum_error:
+        st.error(minimum_error)
     if len(dates)!=2:
         st.info('Choose both endpoints of the playback date range.')
         return
@@ -63,10 +76,37 @@ def main():
         return
     ranked=rank_clients(metrics,reach)
     choices=ranked.client.tolist()
-    if st.session_state.get('detail_client') not in choices:
+    removed={}
+    detail_client=st.session_state.get('detail_client')
+    if detail_client is not None and detail_client not in choices:
+        removed.setdefault(detail_client,set()).add('Client detail')
         st.session_state['detail_client']=None
     if 'comparison_clients' in st.session_state:
-        st.session_state['comparison_clients']=[c for c in st.session_state['comparison_clients'] if c in choices]
+        comparison_clients=st.session_state['comparison_clients']
+        for client in comparison_clients:
+            if client not in choices:
+                removed.setdefault(client,set()).add('comparison')
+        st.session_state['comparison_clients']=[c for c in comparison_clients if c in choices]
+    if removed:
+        previous_counts=st.session_state.get('_eligible_client_accounts',{})
+        criteria=(f'playback dates {query.start} to {query.end}; importer exclusion '
+                  f'{"on" if exclude else "off"}; minimum {minimum:,} distinct accounts')
+        notices=st.session_state.setdefault('_selection_filter_notices',[])
+        for client,locations in sorted(removed.items()):
+            places=' and '.join(sorted(locations))
+            last_count=previous_counts.get(client)
+            count_note=f' Last shown: {last_count:,} distinct accounts.' if last_count is not None else ''
+            notices.append(f'{client} was removed from {places} because it no longer meets the active filters '
+                           f'({criteria}).{count_note}')
+    st.session_state['_eligible_client_accounts']={
+        row.client:int(row.distinct_accounts) for row in ranked.itertuples(index=False)
+    }
+    notices=st.session_state.get('_selection_filter_notices',[])
+    if notices:
+        st.warning(' '.join(notices))
+        if st.button('Dismiss selection notice',key='dismiss_selection_filter_notice'):
+            st.session_state['_selection_filter_notices']=[]
+            st.rerun()
     with st.sidebar:
         selected=st.selectbox('Inspect a client',choices,index=None,placeholder='Select a candidate',key='detail_client')
         clients=st.multiselect('Compare two or three clients',choices,max_selections=3,key='comparison_clients')

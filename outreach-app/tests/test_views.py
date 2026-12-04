@@ -49,6 +49,32 @@ def test_app_interactions(monkeypatch, portable_ui):
     assert app.selectbox[0].value is None
 
 
+def test_filter_removals_are_explained_and_persist_across_reruns(monkeypatch):
+    monkeypatch.setattr(sys,'argv',['app.py'])
+    app=AppTest.from_file(Path('app.py').resolve(),default_timeout=30).run()
+    assert not app.exception
+    assert 'web scrobbler' in app.selectbox[0].options
+    assert 'listenbrainz' in app.multiselect[0].options
+
+    app.selectbox[0].select('web scrobbler').run()
+    app.multiselect[0].set_value(['web scrobbler','listenbrainz']).run()
+    assert not app.exception
+    app.number_input[0].set_value(400).run()
+
+    assert not app.exception
+    assert app.selectbox[0].value is None
+    assert app.multiselect[0].value == ['listenbrainz']
+    notice=' '.join(item.value for item in app.warning)
+    assert 'web scrobbler' in notice
+    assert 'Client detail and comparison' in notice
+    assert 'minimum 400 distinct accounts' in notice
+    assert 'Last shown: 166 distinct accounts' in notice
+
+    app.slider[0].set_value(25).run()
+    assert not app.exception
+    assert any('web scrobbler' in item.value for item in app.warning)
+
+
 def test_fixture_screens(monkeypatch,fixture_data):
     from datetime import date
     from types import SimpleNamespace
@@ -76,7 +102,48 @@ def test_fixture_screens(monkeypatch,fixture_data):
     assert scenario.set_index('client').additional_tagged_listens.to_dict()=={'alpha':15,'beta':92}
 
 
-def test_ui_controls_do_not_read_raw_sources(monkeypatch, portable_ui):
+def test_invalid_minimum_accounts_keeps_previous_results_and_explains_value(monkeypatch,fixture_data):
+    from datetime import date
+    from types import SimpleNamespace
+    import hashlib
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    import outreach.setup as setup
+    import outreach.loader as loader
+    from outreach.prepare import SCHEMA
+    from dataclasses import replace
+    config=setup.load_config()
+    config.defaults.update(minimum_accounts=100,minimum_accounts_floor=5,target_coverage=.8)
+    rows=[dict(play_date=date(2026,1,4),client='gamma',client_version='1',
+               account_key=hashlib.sha256(f'g{i}'.encode()).hexdigest(),client_type='regular',
+               listens=1,valid_mbid_listens=1,missing_mbid_listens=0,invalid_mbid_listens=0)
+          for i in range(5)]
+    pq.write_table(pa.Table.from_pylist(rows,schema=SCHEMA),fixture_data.path/'play_month=2026-01'/'gamma.parquet')
+    manifest={'first_play_date':'2026-01-01','last_play_date':'2026-01-31','accepted':2671,
+              'warnings':[],'source_intervals':[],'quality':{},'rejected':0,'input_records':[]}
+    data=replace(fixture_data,manifest=manifest,minimum_accounts_floor=5)
+    monkeypatch.setattr(setup,'cli_args',lambda:SimpleNamespace(config='config.toml',mode=None))
+    monkeypatch.setattr(setup,'load_config',lambda *a,**k:config)
+    monkeypatch.setattr(loader,'open_prepared',lambda *a,**k:data)
+    app=AppTest.from_file(Path('app.py').resolve(),default_timeout=30).run()
+    assert not app.exception
+    assert any('Using minimum distinct accounts: 100' in c.value for c in app.caption)
+    before=[d.value.copy() for d in app.dataframe]
+    app.number_input[0].set_value(1).run()
+    assert not app.exception
+    assert any('at least 5' in e.value for e in app.error)
+    assert any('Using minimum distinct accounts: 100' in c.value for c in app.caption)
+    assert len(app.dataframe) == len(before)
+    for after, prior in zip(app.dataframe, before):
+        pd.testing.assert_frame_equal(after.value, prior)
+    app.number_input[0].set_value(5).run()
+    assert not app.exception
+    assert not app.error
+    assert any('Using minimum distinct accounts: 5' in c.value for c in app.caption)
+    assert any('gamma' in d.value.client.tolist() for d in app.dataframe if 'client' in d.value)
+
+
+def test_ui_controls_do_not_read_raw_sources(monkeypatch):
     monkeypatch.setattr(sys,'argv',['app.py'])
     original=Path.open
     def guard(self,*args,**kwargs):
