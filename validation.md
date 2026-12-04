@@ -6,7 +6,7 @@ This app helps a MetaBrainz outreach coordinator decide which ListenBrainz submi
 
 **Live app:** [Client Metadata Outreach Prioritizer](https://appapppy-mdilrzqijilc29whq52tc2.streamlit.app/). The live deployment uses the repository’s `main` branch. The repository bundles the complete course sample of 21,276 events, with unused columns removed and account numbers consistently replaced. This is sampled submitted listening data, not all client users, a complete playback history, or the full raw dump. Counts, rates, eligibility, and rankings can differ from full-data results.
 
-The five supplied individual cases appear in full in Section 2. Their original observations are historical evidence and may describe earlier app versions. The final demo is a separate deliverable in the team submission.
+The five supplied individual cases appear in full in Section 2. Their original observations are historical evidence and may describe earlier app versions. The final `demo.mov` is included at the repository root. A frame audit on December 4, 2026, confirmed a 277-second recording with the app, the README live URL in the browser bar, the opening 3,121 / 2,652 metrics, the scenario-comparison view, and the briefing view visible in sampled frames. The spoken narration was not independently transcribed. Direct access to the deployment from the final-audit environment did not return app content, so this document does not claim a current independent browser check of the live deployment.
 
 ## 1. Design
 
@@ -164,9 +164,11 @@ The original publisher source was the MetaBrainz ListenBrainz incremental archiv
 `listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst`, downloaded on
 2026-12-04. The publisher URL was
 `https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2828-20261204-000003-incremental/listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst`.
-The downloaded archive is 938,843,768 bytes and has SHA-256
-`8ef9e7880905c1cd2c3b8e45b67d02f18ef1c61f88850af238af28d90ad651b9`, matching the
-publisher checksum. Its compressed archive was not unpacked; the raw
+The recorded download is 938,843,768 bytes and the audit script calculated SHA-256
+`8ef9e7880905c1cd2c3b8e45b67d02f18ef1c61f88850af238af28d90ad651b9`. The raw archive
+and publisher checksum sidecar were not present in this final checkout, so this pass
+does not independently re-check that recorded hash against the publisher's sidecar.
+The compressed archive was not unpacked; the raw
 `listens/0.listens` member is streamed directly. Because the full member is about
 9.56 GB, the permitted verification subset is the first 100,000 records from that
 original member. The independent input was the exact copied slice, not the bundled
@@ -290,9 +292,9 @@ The seven MVP-specific regression tests are in `outreach-app/tests/test_mvp_regr
 
 The main results used in the opening screen and supplied cases include eligible-client counts and listen totals; client rankings, scores, account counts and coverage; version counts and gaps; and scenario additions, achieved coverage, and minimum additions. Weekly totals and the small-group rule were checked as well. A new opening-screen test checks 5 eligible clients, 3,121 listens, and 2,652 listens without a usable recording MBID.
 
-On December 3, 2026, a clean checkout at commit `ac981eb` reported **40 passed, 1 skipped in 12.38s**. The skipped test requires separately prepared full data. In a disposable copy, we introduced one error at a time; 18 checks failed for the intended mistake. They covered eligible clients, totals, missing IDs, account counts, coverage, score and rank, version counts and gaps, weekly counts, scenario additions and thresholds, achieved coverage, decimal tie rounding, account distribution, and the small-group and chart rules. The original code passed. Full captured output is in `evidence/r3-mutation-output.txt`; the R3 appendix in `validation.pdf` shows failing-output excerpts and commands.
+On December 3, 2026, a clean checkout at commit `ac981eb` reported **40 passed, 1 skipped in 12.38s**. The skipped test requires separately prepared full data. In a disposable copy, we introduced one error at a time; 18 checks failed for the intended mistake. They covered eligible clients, totals, missing IDs, account counts, coverage, score and rank, version counts and gaps, weekly counts, scenario additions and thresholds, achieved coverage, decimal tie rounding, account distribution, and the small-group and chart rules. The original code passed. Full captured output is in `evidence/r3-mutation-output.txt`; the R3 appendix in `validation.pdf` shows failing-output excerpts and commands. This is historical mutation evidence from that commit, not a mutation run in the final hand-in audit.
 
-These checks cover results in the current opening view and supplied cases. The final video was not available for review; if it uses another main result, that result also needs an error-detection test and evidence. R3 does not replace the separate original-data check required by R4.
+These checks cover results in the opening view and supplied cases. The December 3 mutation run preceded the final video. The December 4 frame audit saw the opening 3,121 / 2,652 metrics, shortlist rows, a scenario comparison, and a briefing; those displayed results are covered by the listed mutation checks and the separate bundled-sample audit. The audio was not transcribed. R3 does not replace the separate original-data check required by R4.
 
 ### R6: Hardening report
 
@@ -304,9 +306,19 @@ These checks cover results in the current opening view and supplied cases. The f
 
 **Data problems.** The prepared sample manifest records 21,276 accepted rows, zero rejected rows, 847 listens with no reported client, 18,814 with no reported version, 654 valid recording UUIDs, 20,622 absent recording IDs and zero populated invalid IDs. It warns that the sample's source submission interval is unknown and that `archivetune` is retained as an unverified client label. Existing preparation tests exercise malformed JSON, duplicate source files, overlapping source intervals, missing/invalid identifiers, aliases and cache invalidation. Because this sample has no submission-end metadata, it cannot establish whether a playback timestamp exceeds the source interval; the app reports the missing interval instead of asserting that check.
 
-**Consistency.** For Navidrome, 469 valid UUID listens + 420 absent IDs + 0 populated invalid IDs = 889 total listens. The weekly listen totals sum to the same client total for the selected dates. The prepared sample reconciles 21,276 parsed records with 21,278 physical CSV lines, including the header and quoted multiline record. The final video was not available, and the hosted app could not be browser-checked during this run, so cross-checks against the video and deployed UI remain outstanding.
+**Consistency (December 3 R6 run).** For Navidrome, 469 valid UUID listens + 420 absent IDs + 0 populated invalid IDs = 889 total listens. The weekly listen totals sum to the same client total for the selected dates. The prepared sample reconciles 21,276 parsed records with 21,278 physical CSV lines, including the header and quoted multiline record. The final video was not available and the hosted app could not be browser-checked during that R6 run. The later December 4 checks and their remaining limits are recorded below.
 
-The clean-checkout test command was run from `outreach-app`: `./.venv/bin/python -m pytest -q`. Result: **40 passed, 1 skipped in 12.38s**; the skip requires separately prepared full data. The R6 synthetic-group regression tests passed **2/2**. Full observations and command notes are in `outreach-app/R6-hardening.md`.
+The December 3 clean-checkout run was from `outreach-app` at `ac981eb`: `./.venv/bin/python -m pytest -q`. Result: **40 passed, 1 skipped in 12.38s**; the skip requires separately prepared full data. The R6 synthetic-group regression tests passed **2/2**. Full observations and command notes are in `outreach-app/R6-hardening.md`. These are dated historical results.
+
+### Final hand-in checks — December 4, 2026
+
+On the final code checkout, `UV_CACHE_DIR=/private/tmp/t5-uv-cache uv run --locked python -m pytest -q` from `outreach-app` reported **41 passed, 1 skipped in 22.72s**. The skip requires a separately prepared full dataset. The README's two root-level audit commands were also run: `uv run --locked python scripts/validate_mvp.py` reproduced the 21,276-row bundled-sample source hash and passed its four default/importer/single-day/empty-threshold query checks, version/week checks, and scenario checks at 1%, 75%, and 100%; `uv run --locked python scripts/check_case.py` reported the independent aggregate check passed and reproduced the case figures. Both commands emitted Arrow CPU `sysctlbyname` permission warnings in this environment, but completed successfully.
+
+The README launch command was also started successfully with `uv run --locked streamlit run streamlit_app.py --server.headless true`; Streamlit reported the app at `http://localhost:8501`. The process was then stopped normally.
+
+The 53-row R4 result in `evidence/r4-comparison.json` was checked against the committed independent audit, app capture, selection settings, and the R4 summary in this document. All 53 stored rows report PASS. The original 938 MB publisher archive and its extracted slice were not present in this checkout, so the raw-source audit was not rerun on December 4; use the publisher URL and commands in Part 3 to reproduce it.
+
+The hosted app could not be independently opened from this audit environment. A direct request redirected to Streamlit's internal `/-/login` path and then repeated redirects, without returning the app page. This does not establish that the public app requires sign-in; the team supplied current browser screenshots, and the video frame audit shows the app page. However, app interactions and current deployed results were not independently verified in this run.
 
 ### Reproduce and interpret the evidence
 
