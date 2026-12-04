@@ -5,7 +5,7 @@ import hashlib
 import pandas as pd
 import altair as alt
 import streamlit as st
-from .filters import METRIC_DTYPES
+from .filters import METRIC_DTYPES, ranking_comparison
 
 LIMITATION = ('Observed ListenBrainz submissions are an incomplete sample of playback history and client users. '
               'Missing or invalid identifiers do not establish client causation, current maintainer activity, or feasibility of a fix.')
@@ -13,17 +13,21 @@ SCENARIO_WARNING = 'Hypothetical scenario only. The target may not be attainable
 NONADDITIVE = 'An account may use more than one client, so account counts across clients are not additive.'
 FORMULA = ('score = w × log1p(affected accounts)/log1p(max affected accounts) + '
            '(1−w) × log1p(unusable IDs)/log1p(max unusable IDs); zero maxima contribute zero. '
-           'Additional tagged listens = round(min(unusable IDs, max(0, target × total − valid IDs))); ties to even.')
+           'Approximate additions = round(min(unusable IDs, max(0, target × total − valid IDs))); ties to even. '
+           'Achieved coverage = (valid IDs + approximate additions) / total. '
+           'Minimum additions = max(0, ceil(target × total − valid IDs)), capped at unusable IDs; decimal target arithmetic.')
 PUBLIC_COLUMNS = set(METRIC_DTYPES) | {'rank','score','client_version','week_start','partial_week',
-                                     'reach_weight','target_coverage','additional_tagged_listens'}
+                                     'reach_weight','target_coverage','additional_tagged_listens',
+                                     'achieved_coverage','minimum_additions_to_target'}
 METADATA_COLUMNS = {'mode','fingerprint','playback_start','playback_end','source_files','source_intervals','accepted_events',
                     'exclude_importers','minimum_accounts','account_floor','volume_weight','methodology',
                     'limitations','account_counts_note','warnings','version_evidence','comparison_clients'}
 
 
 SMALL_GROUP_MINIMUM = 5
-SMALL_GROUP_EXPLANATION = ('Coverage is hidden for groups with fewer than 5 listens because a single listen can change it sharply. '
-                           'This warning is a display rule, not a statistical confidence threshold.')
+SMALL_GROUP_EXPLANATION = (
+    'Coverage is hidden for groups with fewer than 5 listens because a single listen can change it sharply. '
+    'This warning is a display rule, not a statistical confidence threshold.')
 
 
 def coverage_evidence(table):
@@ -60,10 +64,15 @@ def briefing_markdown(table, metadata):
 
 
 def table_config():
-    return {'coverage':st.column_config.NumberColumn('Coverage',format='percent',step=0.1,width='small'),
+    return {'coverage':st.column_config.NumberColumn('Coverage',format='percent',step=0.000001,width='small'),
             'coverage_note':st.column_config.TextColumn('Coverage caution'),
             'score':st.column_config.NumberColumn('Score',format='%.3f'),
-            'target_coverage':st.column_config.NumberColumn('Target',format='percent',step=0.1),
+            'target_coverage':st.column_config.NumberColumn('Target',format='percent',step=0.000001),
+            'achieved_coverage':st.column_config.NumberColumn('Coverage after approximate additions',format='percent',step=0.000001),
+            'minimum_additions_to_target':st.column_config.NumberColumn('Minimum additions to reach target',format='localized'),
+            'additional_tagged_listens':st.column_config.NumberColumn('Approximate additions',format='localized'),
+            'absent_recording_mbid':st.column_config.NumberColumn('Absent IDs',format='localized'),
+            'invalid_recording_mbid':st.column_config.NumberColumn('Invalid IDs',format='localized'),
             'client':st.column_config.TextColumn('Submission client',width='medium'),
             'missing_recording_mbid':st.column_config.NumberColumn('Without usable MBID',format='localized'),
             'total_listens':st.column_config.NumberColumn('Listens',format='localized'),
@@ -72,8 +81,9 @@ def table_config():
 
 
 def shortlist(ranked, size):
-    st.subheader('Find the next pilot partner')
+    st.subheader('Screen clients to investigate')
     st.write('Compare affected-account reach and listens without a usable recording MBID. Select a row or point to inspect a candidate.')
+    st.caption('Screening rank is not verified outreach eligibility. Confirm ownership and a contact route separately; an unknown classification is not a verified client type.')
     if ranked.empty:
         st.info('No named clients meet these filters. Lower the minimum accounts, include importers, or widen the playback dates.')
         return None
@@ -81,12 +91,21 @@ def shortlist(ranked, size):
     a.metric('Eligible clients',f'{len(ranked):,}')
     b.metric('Observed listens · eligible clients',f'{ranked.total_listens.sum():,}')
     c.metric('Without usable recording MBID',f'{ranked.missing_recording_mbid.sum():,}')
-    cols = ['rank','client','client_type','score','total_listens','distinct_accounts','affected_accounts','missing_recording_mbid','coverage']
+    ranked = ranked.assign(outreach_status='Not verified')
+    cols = ['rank','client','client_type','outreach_status','score','total_listens','distinct_accounts','affected_accounts',
+            'missing_recording_mbid','absent_recording_mbid','invalid_recording_mbid','coverage']
     top = ranked.head(size)[cols]
     styled = top.style.apply(lambda row: ['background-color: rgba(82, 169, 149, .12)' if row['rank'] <= 3 else '' for _ in row], axis=1)
     event = st.dataframe(styled,hide_index=True,width='stretch',column_config=table_config(),
                          on_select='rerun',selection_mode='single-row',key='shortlist_table')
     st.caption(f'Table: top {min(size,len(ranked))}. Scatter and selectors: all {len(ranked)} eligible clients. Unknown classification means unverified, not regular.')
+    with st.expander('Compare rankings across reach weights'):
+        comparison = ranking_comparison(ranked)
+        st.dataframe(comparison, hide_index=True, width='stretch', column_config={**table_config(),
+            'rank_0': st.column_config.NumberColumn('Rank: 0% reach'),
+            'rank_50': st.column_config.NumberColumn('Rank: 50% reach'),
+            'rank_100': st.column_config.NumberColumn('Rank: 100% reach')})
+        st.caption('The same eligible population and filters are used in each column. At 0% the score emphasizes unusable-ID volume; at 100% it emphasizes affected accounts. Counts explain why priorities can change.')
     selection = alt.selection_point(name='candidate',fields=['client'],on='click',clear='dblclick')
     chart = alt.Chart(ranked).mark_circle(opacity=.75,stroke='white',strokeWidth=1).encode(
         x=alt.X('affected_accounts:Q',title='Affected accounts',scale=alt.Scale(zero=True)),
@@ -112,7 +131,7 @@ def shortlist(ranked, size):
     return None
 
 
-def detail(row,versions,weeks,sensitivity):
+def detail(row,versions,weeks,sensitivity,distribution=None,scope=None):
     if row is None:
         st.info('Select a client from the shortlist or the client selector to inspect its evidence.')
         return
@@ -129,11 +148,24 @@ def detail(row,versions,weeks,sensitivity):
         color=alt.Color('status:N',scale=alt.Scale(range=['#398b7d','#d8a36e']),title=None),
         tooltip=['status',alt.Tooltip('listens:Q',format=',.0f')]).properties(height=90),width='stretch')
     st.caption(f"Denominator: {row['total_listens']:,} listens. Absent IDs: {row['absent_recording_mbid']:,}; populated invalid IDs: {row['invalid_recording_mbid']:,}. UUID syntax does not verify MusicBrainz existence. Unknown-account listens: {row['unknown_account_listens']:,}.")
+    st.caption(f"Coverage calculation: {row['with_recording_mbid']:,} / {row['total_listens']:,} = {row['coverage']:.1%}. {scope or ''} This is submitted UUID syntax, not verified recording identity.")
+    st.info('Screening result only: classification does not verify ownership, maintainer activity, or a contact route. Confirm those separately before outreach.')
+    if distribution is not None:
+        st.markdown('**Observed accounts by number of unusable-ID listens**')
+        st.dataframe(pd.DataFrame([{'Zero': distribution['zero'], 'One': distribution['one'],
+                                    'Two or more': distribution['multiple']}]), hide_index=True, width='stretch')
+        st.caption('An account is counted once across the selected dates and versions. Events without a valid account key are excluded from this account distribution.')
     st.markdown('**Version evidence**')
     versions = coverage_evidence(versions)
     st.caption(SMALL_GROUP_EXPLANATION)
     known = 1-row['unknown_version_listens']/row['total_listens']
     st.caption(f'Known version share: {known:.1%}; unknown: {1-known:.1%}. Versions remain free text.')
+    if len(versions):
+        st.markdown('**Version gaps: largest first**')
+        version_gaps = versions.sort_values(['missing_recording_mbid', 'client_version'], ascending=[False, True])
+        st.dataframe(version_gaps[['client_version', 'total_listens', 'missing_recording_mbid', 'coverage', 'coverage_note']],
+                     hide_index=True, width='stretch', column_config=table_config())
+        st.caption('A reported version is not proof of a software defect, an installed-user count, or a verified release identity.')
     st.dataframe(versions,hide_index=True,width='stretch',column_config=table_config())
     if weeks is not None and len(weeks):
         st.markdown('**Weekly playback evidence**')
@@ -189,8 +221,11 @@ def comparison(scenarios):
         return
     st.altair_chart(scenario_chart(scenarios),width='stretch')
     st.caption('Solid bars: observed valid and unusable identifiers. Pale dashed outlines: hypothetical additions, drawn separately from observed counts.')
-    st.dataframe(scenarios[['client','distinct_accounts','affected_accounts','total_listens','coverage','target_coverage','additional_tagged_listens']],
+    st.dataframe(scenarios[['client','total_listens','coverage','target_coverage','additional_tagged_listens',
+                           'achieved_coverage','minimum_additions_to_target']],
                  hide_index=True,width='stretch',column_config=table_config())
+    st.caption('Approximate additions retain nearest-integer rounding. Achieved coverage uses that rounded count. '
+               'Minimum additions uses the smallest whole count reaching at least the target. All are hypothetical; none establish feasibility.')
     st.caption(FORMULA)
 
 
@@ -198,8 +233,20 @@ def briefing(ranked,row,scenario,metadata):
     st.subheader('Prepare an evidence briefing')
     st.caption(NONADDITIVE)
     st.download_button('Download all eligible clients · CSV',export_table(ranked,metadata),'eligible-clients.csv','text/csv')
+    if len(scenario) >= 2:
+        st.markdown('### Complete comparison briefing')
+        # Version details belong to the inspected client, not to every comparison candidate.
+        comparison_metadata = {k:v for k,v in metadata.items() if k != 'version_evidence'}
+        st.dataframe(scenario[['client','total_listens','coverage','target_coverage',
+                               'additional_tagged_listens','achieved_coverage','minimum_additions_to_target']],
+                     hide_index=True,width='stretch',column_config=table_config())
+        a,b = st.columns(2)
+        a.download_button('Download comparison · CSV',export_table(scenario,comparison_metadata),
+                          'comparison-briefing.csv','text/csv')
+        b.download_button('Download comparison · Markdown',briefing_markdown(scenario,comparison_metadata),
+                          'comparison-briefing.md','text/markdown')
     if row is None:
-        st.info('Select a client to generate its outreach briefing.')
+        st.info('Select a client to generate an additional individual-client briefing.')
         return
     selected = scenario.loc[scenario.client == row['client']] if len(scenario) else pd.DataFrame()
     if selected.empty:

@@ -29,7 +29,7 @@ def test_detail_hides_small_group_coverage_and_keeps_counts():
     assert not app.exception
     tables = [element.value for element in app.dataframe]
     annotated = [table for table in tables if 'coverage_note' in table.columns]
-    assert len(annotated) == 2  # versions and weekly evidence
+    assert len(annotated) == 3  # version summary, full versions, weekly evidence
     for table in annotated:
         small = table.total_listens.between(1, 4)
         assert table.loc[small, 'coverage_note'].str.contains('hidden').all()
