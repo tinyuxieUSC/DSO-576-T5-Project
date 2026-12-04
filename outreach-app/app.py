@@ -26,13 +26,17 @@ def detail_query(fingerprint,mode,query,client,grouping,budget,_data):
 def distribution_query(fingerprint,mode,query,client,budget,_data):
     return get_account_distribution(_data,query,client)
 
+
 @st.cache_resource(show_spinner="Preparing the demonstration sample…")
 def prepare_portable_sample(config_path, source_signature):
     from outreach.prepare import prepare_data
     return prepare_data(load_config(config_path, "sample"))
 
+
 def main():
     args=cli_args()
+    # Streamlit Cloud may run this entry point from the repository root.
+    # Use the bundled sample only when the default config is absent there.
     if args.config == 'config.toml' and not Path(args.config).exists():
         cloud_config = Path(__file__).resolve().parent / 'config.cloud.toml'
         if cloud_config.is_file():
@@ -124,8 +128,10 @@ def main():
         clients=st.multiselect('Compare two or three clients',choices,max_selections=3,key='comparison_clients')
     st.caption(f'{data.mode.upper()} · {status.accepted:,} accepted source events · playback {query.start} → {query.end} · importer exclusion {"on" if exclude else "off"}')
     st.caption(views.LIMITATION)
+    if data.mode == 'sample':
+        st.caption('Sample scope: listens were submitted on one day; playback dates can span many years. The playback filter does not change the submission day.')
     with st.expander('Source provenance, quality, and methodology'):
-        st.write('Submission collection interval(s):',status.provenance['source_intervals'] or 'Unknown for this sample')
+        st.write('Submission collection interval(s):',status.provenance['source_intervals'] or ('One submission day in the course sample; exact interval unavailable' if data.mode == 'sample' else 'Unknown'))
         st.write('Available observed playback dates:',f'{status.start} → {status.end}')
         st.write('Prepared fingerprint:',data.fingerprint)
         st.json({'quality':status.provenance['quality'],'accepted':status.accepted,'rejected':status.provenance['rejected'],
@@ -161,7 +167,7 @@ def main():
             st.rerun()
     with tabs[1]:
         views.detail(row,versions,weeks,rank_sensitivity(metrics,[0,.5,1,reach]),distribution,
-                     f'SAMPLE mode; UTC playback {query.start} to {query.end}.' if data.mode == 'sample'
+                     f'SAMPLE: listens were submitted on one day; selected UTC playback dates {query.start} to {query.end}.' if data.mode == 'sample'
                      else f'FULL mode; UTC playback {query.start} to {query.end}.')
     with tabs[2]: views.comparison(scenarios)
     with tabs[3]: views.briefing(ranked,row,scenarios,metadata)
