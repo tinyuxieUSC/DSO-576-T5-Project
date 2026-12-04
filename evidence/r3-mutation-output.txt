@@ -17,7 +17,7 @@ E     Use -v to get more diff
 /Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
 =========================== short test summary info ============================
 FAILED tests/test_core.py::test_exact_january - assert (np.int64(32)..., np.i...
-1 failed in 0.16s
+1 failed in 0.06s
 
 
 ## coverage: CAUGHT (exit 1)
@@ -36,7 +36,7 @@ E    +  where np.float64(0.6774193548387096) = client_type                   reg
 /Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
 =========================== short test summary info ============================
 FAILED tests/test_core.py::test_exact_january - assert np.float64(0.677419354...
-1 failed in 0.15s
+1 failed in 0.06s
 
 
 ## affected accounts: CAUGHT (exit 1)
@@ -57,7 +57,7 @@ E     Use -v to get more diff
 /Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
 =========================== short test summary info ============================
 FAILED tests/test_core.py::test_exact_january - assert (np.int64(31)..., np.i...
-1 failed in 0.15s
+1 failed in 0.06s
 
 
 ## ranking: CAUGHT (exit 1)
@@ -82,7 +82,7 @@ E     1     | 0.32226620657947197 | 0.822266 ± 1.0e-06
 /Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
 =========================== short test summary info ============================
 FAILED tests/test_core.py::test_exact_january - assert [0.5, 0.32226620657947...
-1 failed in 0.07s
+1 failed in 0.06s
 
 
 ## scenario minimum: CAUGHT (exit 1)
@@ -128,15 +128,79 @@ E   AssertionError: assert np.False_
 E    +  where np.False_ = all()
 E    +    where all = 0     True\n1    False\n2    False\nName: coverage_note, dtype: bool.all
 E    +      where 0     True\n1    False\n2    False\nName: coverage_note, dtype: bool = contains('hidden')
-E    +        where contains = <pandas.core.strings.accessor.StringMethods object at 0x11a60aa40>.contains
-E    +          where <pandas.core.strings.accessor.StringMethods object at 0x11a60aa40> = 0    Coverage hidden (under 5 listens)\n1                                     \n2                                     \nName: coverage_note, dtype: str.str
+E    +        where contains = <pandas.core.strings.accessor.StringMethods object at 0x11a0ea990>.contains
+E    +          where <pandas.core.strings.accessor.StringMethods object at 0x11a0ea990> = 0    Coverage hidden (under 5 listens)\n1                                     \n2                                     \nName: coverage_note, dtype: str.str
 ----------------------------- Captured stderr call -----------------------------
-2026-12-03 16:23:07.770 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 16:29:44.291 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ------------------------------ Captured log call -------------------------------
 WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 =========================== short test summary info ============================
 FAILED tests/test_small_group_coverage.py::test_detail_hides_small_group_coverage_and_keeps_counts
 1 failed in 0.36s
+
+
+## distinct accounts: CAUGHT (exit 1)
+$ python -m pytest -q --tb=short tests/test_core.py::test_exact_january
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_exact_january ______________________________
+tests/test_core.py:41: in test_exact_january
+    assert (a.total_listens,a.with_recording_mbid,a.missing_recording_mbid,a.distinct_accounts,a.affected_accounts)==(31,10,21,4,3)
+E   assert (np.int64(31)..., np.int64(3)) == (31, 10, 21, 4, 3)
+E     
+E     At index 3 diff: np.int64(5) != 4
+E     Use -v to get more diff
+----------------------------- Captured stderr call -----------------------------
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+=========================== short test summary info ============================
+FAILED tests/test_core.py::test_exact_january - assert (np.int64(31)..., np.i...
+1 failed in 0.06s
+
+
+## achieved coverage: CAUGHT (exit 1)
+$ python -m pytest -q --tb=short tests/test_mvp_regressions.py::test_minimum_reaches_target_and_one_fewer_does_not
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_minimum_reaches_target_and_one_fewer_does_not ______________
+tests/test_mvp_regressions.py:23: in test_minimum_reaches_target_and_one_fewer_does_not
+    assert row.achieved_coverage == (valid+row.additional_tagged_listens)/total
+E   assert np.float64(0.0) == ((0 + np.int64(5)) / 520)
+E    +  where np.float64(0.0) = client                         candidate\ntotal_listens                        520\nwith_recording_mbid                 ...             5\nachieved_coverage                    0.0\nminimum_additions_to_target            6\nName: 0, dtype: object.achieved_coverage
+E    +  and   np.int64(5) = client                         candidate\ntotal_listens                        520\nwith_recording_mbid                 ...             5\nachieved_coverage                    0.0\nminimum_additions_to_target            6\nName: 0, dtype: object.additional_tagged_listens
+=========================== short test summary info ============================
+FAILED tests/test_mvp_regressions.py::test_minimum_reaches_target_and_one_fewer_does_not
+1 failed in 0.29s
+
+
+## account distribution: CAUGHT (exit 1)
+$ python -m pytest -q --tb=short tests/test_mvp_regressions.py::test_sample_screen_shows_team_case_findings
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_sample_screen_shows_team_case_findings __________________
+tests/test_mvp_regressions.py:122: in test_sample_screen_shows_team_case_findings
+    assert dist.iloc[0].to_dict() == {'Zero':401,'One':279,'Two or more':39}
+E   AssertionError: assert {'Zero': 279,... or more': 39} == {'Zero': 401,... or more': 39}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'Zero': 279} != {'Zero': 401}
+E     {'One': 401} != {'One': 279}
+E     Use -v to get more diff
+---------------------------- Captured stderr setup -----------------------------
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:242: IOError: sysctlbyname failed for 'hw.optional.neon'. Detail: [errno 1] Operation not permitted
+----------------------------- Captured stderr call -----------------------------
+2026-12-03 16:29:49.700 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call -------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+=========================== short test summary info ============================
+FAILED tests/test_mvp_regressions.py::test_sample_screen_shows_team_case_findings
+1 failed in 5.18s
 
 
 ## weekly chart stacking: CAUGHT (exit 1)
@@ -148,10 +212,10 @@ tests/test_small_group_coverage.py:61: in test_weekly_bars_do_not_stack_and_use_
     assert counts['encoding']['y']['stack'] is None
 E   AssertionError: assert 'zero' is None
 ----------------------------- Captured stderr call -----------------------------
-2026-12-03 16:23:08.705 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-03 16:29:52.227 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ------------------------------ Captured log call -------------------------------
 WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 =========================== short test summary info ============================
 FAILED tests/test_small_group_coverage.py::test_weekly_bars_do_not_stack_and_use_plain_language
-1 failed in 0.38s
+1 failed in 0.36s
 
