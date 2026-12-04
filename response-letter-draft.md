@@ -30,7 +30,7 @@ This is a working document, not the final response letter. Open items and propos
 
 **R8.1(a): OPEN.** Remove the remaining notes to the team from the final `validation.pdf` and README once all required files have been assembled.
 
-**R8.1(b): PARTIAL.** The code uses exact decimal arithmetic with ties to even for approximate additions; 7% of 150 gives 10 approximate additions and 11 minimum additions. The dedicated regression test passes locally, and the live opening screen was checked. The final report's formula and example match the code. A live UI reproduction of the 7%-of-150 tie case is not available from the bundled sample.
+**R8.1(b): COMPLETE.** The code uses exact decimal arithmetic with ties to even for approximate additions. Local regression tests pass, including the 7%-of-150 boundary (10 approximate additions; 11 minimum additions). On the live scenario comparison, Pano at a 1% target reports 5 approximate additions, 0.9615% achieved coverage, and 6 minimum additions; Navidrome already exceeds the target and reports zero. The current report's formula and Nora example agree with those results. The live sample does not contain the 7%-of-150 fixture, so that exact tie is verified by the local regression test.
 
 **R8.1(c): COMPLETE IN REPOSITORY.** The launcher test passes after an input timestamp refresh. A new mutation test removes the timestamp cache key and confirms the app then reports the stale prepared input. The validation report now describes both checks accurately. The full suite reports 39 passed, 1 skipped; rerun after the final merge.
 
