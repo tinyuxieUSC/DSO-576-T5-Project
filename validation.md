@@ -1,12 +1,12 @@
-# Client Metadata Outreach Prioritizer — MVP validation
+# Client Metadata Outreach Prioritizer — final validation
 
-**Team T5 | November 9, 2026 | MVP validation**
+**Team T5 | December 4, 2026 | Final product validation**
 
 This app helps a MetaBrainz outreach coordinator decide which ListenBrainz submission-client maintainers to investigate for a recording-identifier pilot. Missing identifiers can signal an opportunity to investigate; they do not prove who caused a gap or what intervention would work. The app organizes aggregate evidence for human review and sends no messages.
 
 **Live app:** [Client Metadata Outreach Prioritizer](https://appapppy-mdilrzqijilc29whq52tc2.streamlit.app/). The live deployment uses the repository’s `main` branch. The repository bundles the complete course sample of 21,276 events, with unused columns removed and account numbers consistently replaced. This is sampled submitted listening data, not all client users, a complete playback history, or the full raw dump. Counts, rates, eligibility, and rankings can differ from full-data results.
 
-The five supplied individual cases appear in full in Section 2. Their original observations are historical evidence and may describe earlier app versions.
+The five supplied individual cases appear in full in Section 2. Their original observations are historical evidence and may describe earlier app versions. The final demo is a separate deliverable in the team submission.
 
 ## 1. Design
 
@@ -121,7 +121,7 @@ One source row is a submitted listen. Preparation groups accepted events by UTC 
 | Affected accounts | Unique valid accounts with at least one absent/invalid-ID event | At most distinct accounts; counts across clients are not additive. |
 | Unusable-ID volume | Absent plus populated-invalid submitted recording IDs | Complements syntactically valid events; does not measure missing server mappings. |
 | Score | w log(1+affected)/log(1+max affected) + (1-w) log(1+unusable)/log(1+max unusable) | Maxima use all eligible clients; a zero maximum contributes zero; sort by score, gap volume, then name. |
-| Approximate additions | Nearest integer to min(unusable, max(0, target × total - valid)); ties to even | Preserves the documented original scenario; may fall below the target. |
+| Approximate additions | Nearest integer to min(unusable, max(0, target × total - valid)); ties to even, computed using decimal arithmetic | Preserves the documented original scenario; may fall below the target. At 7% of 150 listens, 10.5 rounds to 10; the minimum needed to reach the target is 11. |
 | Achieved coverage | (valid + approximate additions) / total | Describes the rounded hypothetical count, not observed improvement. |
 | Minimum additions | Smallest nonnegative integer reaching at least target coverage, capped at unusable events | Exact decimal target arithmetic avoids a false extra addition at integer boundaries. |
 
@@ -281,7 +281,7 @@ The suite uses hand-checkable fixtures, public-sample UI flows, independent audi
 | Account distribution and all-client sensitivity | New fixture checks plus an independent per-account CSV grouping, and a live-sample UI check for the 401 / 279 / 39 split and Android/Web rank swap | The observed reach distribution and rank changes must be exact and understandable. |
 | Complete and private exports | New two-client CSV/Markdown test; source/filter fields; injected private sentinel discarded | The exported evidence must support the comparison without carrying internal identifiers. |
 | Usable comparison workflow | New two-client briefing test with no inspected client; individual-client briefing retained | A user should not lose the comparison when preparing a recommendation. |
-| Launcher smoke test | The launcher is exercised after a source timestamp change | This test demonstrates that the app starts in the tested situation; it does not prove that removing the timestamp-based cache fix would be detected. |
+| Launcher startup smoke test | The isolated launcher test starts the app and reruns after a source timestamp change | This demonstrates startup in that situation; it does not show that removing timestamp-based invalidation is detected. |
 | UI edge states | Real bundled sample; extreme account minimum; empty and selection states; no raw-data reads during control changes | Common interactions must work from the packaged repository. |
 
 The seven MVP-specific regression tests are in `outreach-app/tests/test_mvp_regressions.py`. The account-distribution audit and all-client ranking cross-check are in `scripts/validate_team_findings.py`, with aggregate results in `evidence/team-findings.json`. Two older UI tests were repaired to prepare and use the bundled sample rather than depending on a neighboring dataset/cache; that fixture repair is distinguished from new test coverage. Existing Module 10 gap tests were retained. Historical starting-build tests are described in `BUILD_FINDINGS.md`; they are not credited as new MVP work.
