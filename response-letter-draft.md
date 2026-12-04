@@ -30,7 +30,7 @@ This is a working document, not the final response letter. Open items and propos
 
 **R8.1(a): OPEN.** Remove the remaining notes to the team from the final `validation.pdf` and README once all required files have been assembled.
 
-**R8.1(b): IN PROGRESS.** The current draft code changes approximate scenario additions to exact decimal arithmetic with ties to even; the case of 7% of 150 gives 10 approximate additions and 11 minimum additions. The fix and regression test must be deployed and verified, and the final report must match the implementation.
+**R8.1(b): PARTIAL.** The code on main changes approximate scenario additions to exact decimal arithmetic with ties to even; the case of 7% of 150 gives 10 approximate additions and 11 minimum additions. The regression test passes locally. Verify the live deployment and ensure the final report matches the implementation.
 
 **R8.1(c): OPEN.** Remove or accurately revise the “deployment update recovery” claim in the final report unless a test is shown to fail when the timestamp fix is removed.
 

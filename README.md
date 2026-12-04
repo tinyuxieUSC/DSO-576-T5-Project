@@ -4,15 +4,15 @@ A screening tool for a MetaBrainz outreach coordinator deciding which ListenBrai
 
 ## Open the app
 
-**[Public live app](https://appapppy-mdilrzqijilc29whq52tc2.streamlit.app/)** — no sign-in required. Deployed from this repository's `case-live-evidence` branch, entry point `streamlit_app.py`. Keep this deployment available through December 16, 2026.
+**[Public live app](https://appapppy-mdilrzqijilc29whq52tc2.streamlit.app/)** — no sign-in required. The live app uses the repository's `main` branch. Keep this deployment available through December 16, 2026.
 
 Start with the shortlist, inspect a client, compare two or three candidates, and download an aggregate evidence briefing. Approximate scenario additions, achieved coverage, and minimum additions to reach the selected target are separately labeled. The complete comparison export retains every selected candidate; the individual-client briefing remains available.
 
 ## Submission status
 
-**Demo video: teammate-provided link pending.** Add the unlisted YouTube link here when the teammate supplies it, and verify it opens without sign-in. The team member is handling the video separately.
+**Demo video:** The final-app recording is not yet available.
 
-**Validation:** `validation.pdf` is in the repository root, with four sections: Design, Cases, Numbers, Tests. Section 2 includes all five supplied cases: Nora, Morgan, Alex, Ana, and Rachel. The team should confirm author/case ownership and review the source cases and conclusions. The demo video link is still required before the final hand-in.
+**Validation:** `validation.pdf` is in the repository root, with four sections: Design, Cases, Numbers, Tests. Section 2 includes all five supplied cases: Nora, Morgan, Alex, Ana, and Rachel. The PDF is the MVP version and does not yet include all final-product evidence.
 
 ## Data used by the live app
 

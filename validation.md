@@ -4,9 +4,9 @@
 
 This app helps a MetaBrainz outreach coordinator decide which ListenBrainz submission-client maintainers to investigate for a recording-identifier pilot. Missing identifiers can signal an opportunity to investigate; they do not prove who caused a gap or what intervention would work. The app organizes aggregate evidence for human review and sends no messages.
 
-**Live app:** [Client Metadata Outreach Prioritizer](https://appapppy-mdilrzqijilc29whq52tc2.streamlit.app/). Deployment uses the `case-live-evidence` branch and root `streamlit_app.py`. The repository bundles the complete course sample of 21,276 events, with unused columns removed and account numbers consistently replaced. This is sampled submitted listening data, not all client users, a complete playback history, or the full raw dump. Counts, rates, eligibility, and rankings can differ from full-data results.
+**Live app:** [Client Metadata Outreach Prioritizer](https://appapppy-mdilrzqijilc29whq52tc2.streamlit.app/). The live deployment uses the repository’s `main` branch. The repository bundles the complete course sample of 21,276 events, with unused columns removed and account numbers consistently replaced. This is sampled submitted listening data, not all client users, a complete playback history, or the full raw dump. Counts, rates, eligibility, and rankings can differ from full-data results.
 
-The five supplied individual cases appear in full in Section 2. Their original observations are historical evidence and may describe earlier app versions. The demo video is supplied separately by a teammate; its link must be included in the root README before hand-in.
+The five supplied individual cases appear in full in Section 2. Their original observations are historical evidence and may describe earlier app versions.
 
 ## 1. Design
 
@@ -93,7 +93,7 @@ The new account-distribution view directly addresses CR-08. For Navidrome, an in
 
 ### Additional workflow checks
 
-The default screen opens with 5 eligible clients and no preselected client. Raising the account minimum to an extreme value returns an explanatory empty result and clears stale selections. Restoring the minimum recovers the shortlist. A two-client briefing can be generated without selecting an inspected client. Source scope, unknown classification and hypothetical-scenario cautions remain visible. These checks concern workflow robustness; they do not substitute for the missing member cases.
+The default screen opens with 5 eligible clients and no preselected client. Raising the account minimum to an extreme value returns an explanatory empty result and clears stale selections. Restoring the minimum recovers the shortlist. A two-client briefing can be generated without selecting an inspected client. Source scope, unknown classification and hypothetical-scenario cautions remain visible. These checks concern workflow robustness.
 
 ![Live empty-result recovery check](screenshots/mvp-empty.jpg)
 
@@ -152,7 +152,7 @@ The original live table displayed a 75% target as 70% because percentage precisi
 
 ### What the suite protects
 
-The suite uses hand-checkable fixtures, public-sample UI flows, independent audits and a simulated deployment update. The final clean-environment run is recorded in `evidence/test-summary.json`: **31 passed, 1 skipped, 0 failures**. It used Python 3.14.7 and the new `uv.lock` environment. The skipped integration test requires a separately prepared full dataset; the deployed MVP uses the bundled sample. Full-data deployment and arbitrary concurrency are not claimed.
+The suite uses hand-checkable fixtures, public-sample UI flows, independent audits and a simulated deployment update. The historical MVP run is recorded in `evidence/test-summary.json`: **31 passed, 1 skipped, 0 failures**. It used Python 3.14.7 and the new `uv.lock` environment. The skipped integration test requires a separately prepared full dataset; the deployed MVP uses the bundled sample. Full-data deployment and arbitrary concurrency are not claimed.
 
 | Risk or property | Test evidence | Why it matters |
 |---|---|---|
@@ -165,14 +165,14 @@ The suite uses hand-checkable fixtures, public-sample UI flows, independent audi
 | Account distribution and all-client sensitivity | New fixture checks plus an independent per-account CSV grouping, and a live-sample UI check for the 401 / 279 / 39 split and Android/Web rank swap | The observed reach distribution and rank changes must be exact and understandable. |
 | Complete and private exports | New two-client CSV/Markdown test; source/filter fields; injected private sentinel discarded | The exported evidence must support the comparison without carrying internal identifiers. |
 | Usable comparison workflow | New two-client briefing test with no inspected client; individual-client briefing retained | A user should not lose the comparison when preparing a recommendation. |
-| Deployment update recovery | New isolated launcher test changes the source timestamp and reruns | A repository refresh must trigger valid preparation rather than leave the public app in an input-changed error state. |
+| Launcher smoke test | The launcher is exercised after a source timestamp change | This test demonstrates that the app starts in the tested situation; it does not prove that removing the timestamp-based cache fix would be detected. |
 | UI edge states | Real bundled sample; extreme account minimum; empty and selection states; no raw-data reads during control changes | Common interactions must work from the packaged repository. |
 
 The seven MVP-specific regression tests are in `outreach-app/tests/test_mvp_regressions.py`. The account-distribution audit and all-client ranking cross-check are in `scripts/validate_team_findings.py`, with aggregate results in `evidence/team-findings.json`. Two older UI tests were repaired to prepare and use the bundled sample rather than depending on a neighboring dataset/cache; that fixture repair is distinguished from new test coverage. Existing Module 10 gap tests were retained. Historical starting-build tests are described in `BUILD_FINDINGS.md`; they are not credited as new MVP work.
 
 ### Final-product test evidence in progress (R3)
 
-On December 3, 2026, the test suite on the locally reviewed application and test files reported `36 passed, 1 skipped in 15.08s`. The skipped test requires a separately prepared full dataset. This is not a clean-clone or final-submission run; repeat it after all team changes are merged.
+On December 3, 2026, the test suite on the locally reviewed application and test files reported `37 passed, 1 skipped in 15.15s`. The skipped test requires a separately prepared full dataset. This is not a clean-clone or final-submission run; repeat it after all team changes are merged.
 
 To see whether tests detect wrong calculations, we made one deliberate change at a time in a disposable copy and ran the named test. The following are excerpts of actual failures; complete output is in `evidence/r3-mutation-output.txt`. The errors were not placed in the application deployed to users.
 
@@ -196,4 +196,4 @@ This evidence is partial: the team must identify every main result in the final 
 
 From the repository root, run `uv sync --locked`, then `uv run python scripts/validate_mvp.py` and `uv run python scripts/validate_team_findings.py`. For the test suite, change into `outreach-app` and run `uv run python -m pytest -q`. The ZIP excludes `.venv`, private prepared data, secrets, raw archives and caches. A recipient can recreate the environment and sample preparation from committed files.
 
-The live checks and unit/integration results establish the tested sample behavior and key arithmetic; they do not establish current maintainer activity, UUID semantic accuracy, causal effects, arbitrary data-size limits, Windows execution or high-concurrency performance. Before submission, add the completed unlisted demo video link, open both links without sign-in, and rebuild the ZIP from the final reviewed commit. Only the final submitted package should be graded as the completed MVP.
+The live checks and unit/integration results establish the tested sample behavior and key arithmetic; they do not establish current maintainer activity, UUID semantic accuracy, causal effects, arbitrary data-size limits, Windows execution or high-concurrency performance.
