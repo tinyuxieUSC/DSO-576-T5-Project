@@ -170,6 +170,25 @@ The suite uses hand-checkable fixtures, public-sample UI flows, independent audi
 
 The seven MVP-specific regression tests are in `outreach-app/tests/test_mvp_regressions.py`. The account-distribution audit and all-client ranking cross-check are in `scripts/validate_team_findings.py`, with aggregate results in `evidence/team-findings.json`. Two older UI tests were repaired to prepare and use the bundled sample rather than depending on a neighboring dataset/cache; that fixture repair is distinguished from new test coverage. Existing Module 10 gap tests were retained. Historical starting-build tests are described in `BUILD_FINDINGS.md`; they are not credited as new MVP work.
 
+### Final-product test evidence in progress (R3)
+
+On December 3, 2026, the test suite on the locally reviewed application and test files reported `36 passed, 1 skipped in 15.08s`. The skipped test requires a separately prepared full dataset. This is not a clean-clone or final-submission run; repeat it after all team changes are merged.
+
+To see whether tests detect wrong calculations, we made one deliberate change at a time in a disposable copy and ran the named test. The following are excerpts of actual failures; complete output is in `evidence/r3-mutation-output.txt`. The errors were not placed in the application deployed to users.
+
+| Result or behavior | Deliberate error | Test failure observed |
+|---|---|---|
+| Total listens | Add one to each count | `test_exact_january`: 32 instead of 31. |
+| Coverage | Divide unusable rather than usable listens by total | `test_exact_january`: 0.6774193548387096 instead of 10 / 31. |
+| Affected accounts | Use distinct accounts instead | `test_exact_january`: 4 instead of 3. |
+| Priority score | Remove the affected-account contribution | `test_exact_january`: [0.5, 0.32226620657947197] instead of approximately [0.896241, 0.822266]. |
+| Minimum scenario additions | Add one to the ceiling | `test_minimum_reaches_target_and_one_fewer_does_not`: the extra addition fails the minimum condition. |
+| Approximate additions | Do not subtract valid IDs | `test_exact_january`: 21 instead of 15. |
+| Small-group coverage display | Change the cutoff from 5 to 2 | `test_detail_hides_small_group_coverage_and_keeps_counts` fails because groups of 2 and 4 are no longer hidden. |
+| Weekly chart | Turn stacking back on | `test_weekly_bars_do_not_stack_and_use_plain_language` fails: stack is `zero`, not `None`. |
+
+This evidence is partial: the team must identify every main result in the final app, add missing mistake-detection evidence (including any distinct-account, weekly, version, distribution, and achieved-coverage results treated as main results), repeat against the final code, and include the evidence in the final `validation.pdf`. Do not claim R3.1 complete until those checks are done.
+
 ### Reproduce and interpret the evidence
 
 From the repository root, run `uv sync --locked`, then `uv run python scripts/validate_mvp.py` and `uv run python scripts/validate_team_findings.py`. For the test suite, change into `outreach-app` and run `uv run python -m pytest -q`. The ZIP excludes `.venv`, private prepared data, secrets, raw archives and caches. A recipient can recreate the environment and sample preparation from committed files.
