@@ -140,4 +140,4 @@ def test_opening_shortlist_totals_match_sample(portable_ui):
     metrics = {item.label: item.value for item in app.metric}
     assert metrics['Eligible clients'] == '5'
     assert metrics['Observed listens · eligible clients'] == '3,121'
-    assert metrics['Without usable recording MBID'] == '2,652'
+    assert metrics['Without usable submitted MBID'] == '2,652'

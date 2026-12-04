@@ -62,3 +62,21 @@ def test_weekly_bars_do_not_stack_and_use_plain_language():
     assert counts['encoding']['color']['field'] == 'label'
     assert 'Total listens' in str(counts['transform'])
     assert 'Without usable recording MBID' in str(counts['transform'])
+
+
+def test_weekly_charts_share_dates_and_trim_empty_outer_weeks():
+    source = SOURCE.replace(
+        "week_start=pd.date_range('2026-01-05', periods=6, freq='7D'),\n                         total_listens=counts+[float('nan')]",
+        "week_start=pd.to_datetime(['2005-01-03','2026-01-05','2026-01-12','2026-01-19','2026-01-26','2026-02-02']),\n                         total_listens=[float('nan'),2,4,5,100,float('nan')]",
+    )
+    assert source != SOURCE
+    app = AppTest.from_string(source).run()
+    assert not app.exception
+    spec = json.loads(app.get('vega_lite_chart')[-1].proto.spec)
+    assert spec['resolve']['scale']['x'] == 'shared'
+    import pyarrow.ipc as ipc
+    frame = ipc.open_stream(app.get('vega_lite_chart')[-1].proto.datasets[0].data.data).read_all().to_pandas()
+    dates = frame.week_start.dt.strftime('%Y-%m-%d').tolist()
+    assert dates == ['2026-01-05','2026-01-12','2026-01-19','2026-01-26']
+    assert frame.coverage.iloc[:2].isna().all()
+    assert frame.coverage.iloc[2] == 1.0
