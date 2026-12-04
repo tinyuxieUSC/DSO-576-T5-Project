@@ -170,27 +170,13 @@ The suite uses hand-checkable fixtures, public-sample UI flows, independent audi
 
 The seven MVP-specific regression tests are in `outreach-app/tests/test_mvp_regressions.py`. The account-distribution audit and all-client ranking cross-check are in `scripts/validate_team_findings.py`, with aggregate results in `evidence/team-findings.json`. Two older UI tests were repaired to prepare and use the bundled sample rather than depending on a neighboring dataset/cache; that fixture repair is distinguished from new test coverage. Existing Module 10 gap tests were retained. Historical starting-build tests are described in `BUILD_FINDINGS.md`; they are not credited as new MVP work.
 
-### Final-product test evidence in progress (R3)
+### R3: evidence that tests catch calculation errors
 
-On December 3, 2026, the test suite on the locally reviewed application and test files reported `37 passed, 1 skipped in 15.15s`. The skipped test requires a separately prepared full dataset. This is not a clean-clone or final-submission run; repeat it after all team changes are merged.
+The main results used in the opening screen and supplied cases include eligible-client counts and listen totals; client rankings, scores, account counts and coverage; version counts and gaps; and scenario additions, achieved coverage, and minimum additions. Weekly totals and the small-group rule were checked as well. A new opening-screen test checks 5 eligible clients, 3,121 listens, and 2,652 listens without a usable recording MBID.
 
-To see whether tests detect wrong calculations, we made one deliberate change at a time in a disposable copy and ran the named test. The following are excerpts of actual failures; complete output is in `evidence/r3-mutation-output.txt`. The errors were not placed in the application deployed to users.
+On December 3, 2026, the test suite reported **38 passed, 1 skipped in 15.21s**. The skipped test requires separately prepared full data. In a disposable copy, we introduced one error at a time; 18 checks failed for the intended mistake. They covered eligible clients, totals, missing IDs, account counts, coverage, score and rank, version counts and gaps, weekly counts, scenario additions and thresholds, achieved coverage, decimal tie rounding, account distribution, and the small-group and chart rules. The original code passed. Full captured output is in `evidence/r3-mutation-output.txt`; the R3 appendix in `validation.pdf` shows failing-output excerpts and commands.
 
-| Result or behavior | Deliberate error | Test failure observed |
-|---|---|---|
-| Total listens | Add one to each count | `test_exact_january`: 32 instead of 31. |
-| Coverage | Divide unusable rather than usable listens by total | `test_exact_january`: 0.6774193548387096 instead of 10 / 31. |
-| Affected accounts | Use distinct accounts instead | `test_exact_january`: 4 instead of 3. |
-| Priority score | Remove the affected-account contribution | `test_exact_january`: [0.5, 0.32226620657947197] instead of approximately [0.896241, 0.822266]. |
-| Minimum scenario additions | Add one to the ceiling | `test_minimum_reaches_target_and_one_fewer_does_not`: the extra addition fails the minimum condition. |
-| Approximate additions | Do not subtract valid IDs | `test_exact_january`: 21 instead of 15. |
-| Small-group coverage display | Change the cutoff from 5 to 2 | `test_detail_hides_small_group_coverage_and_keeps_counts` fails because groups of 2 and 4 are no longer hidden. |
-| Distinct accounts | Add one to each count | `test_exact_january`: 5 instead of 4. |
-| Achieved coverage | Omit the hypothetical additions | `test_minimum_reaches_target_and_one_fewer_does_not`: 0 instead of 5 / 520. |
-| Account distribution | Swap zero and one categories | `test_sample_screen_shows_team_case_findings`: 279 / 401 instead of 401 / 279. |
-| Weekly chart | Turn stacking back on | `test_weekly_bars_do_not_stack_and_use_plain_language` fails: stack is `zero`, not `None`. |
-
-This evidence is partial: the team must identify every main result in the final app, add missing mistake-detection evidence (including any weekly or version results treated as main results), repeat against the final code, and include the evidence in the final `validation.pdf`. Do not claim R3.1 complete until those checks are done.
+These checks cover results in the current opening view and supplied cases. The final video was not available for review; if it uses another main result, that result also needs an error-detection test and evidence. R3 does not replace the separate original-data check required by R4.
 
 ### Reproduce and interpret the evidence
 
