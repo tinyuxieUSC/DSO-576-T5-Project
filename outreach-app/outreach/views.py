@@ -8,7 +8,8 @@ import streamlit as st
 from .filters import METRIC_DTYPES, ranking_comparison
 
 LIMITATION = ('Observed ListenBrainz submissions are an incomplete sample of playback history and client users. '
-              'Missing or invalid identifiers do not establish client causation, current maintainer activity, or feasibility of a fix.')
+              'Missing or invalid identifiers are those submitted by clients; ListenBrainz may also resolve recordings on its server. '
+              'These counts do not establish client causation, current maintainer activity, or feasibility of a fix.')
 SCENARIO_WARNING = 'Hypothetical scenario only. The target may not be attainable; additions are not observed listens, a forecast, or a causal effect.'
 NONADDITIVE = 'An account may use more than one client, so account counts across clients are not additive.'
 FORMULA = ('score = w × log1p(affected accounts)/log1p(max affected accounts) + '
@@ -86,7 +87,7 @@ def table_config():
             'absent_recording_mbid':st.column_config.NumberColumn('Absent IDs',format='localized'),
             'invalid_recording_mbid':st.column_config.NumberColumn('Invalid IDs',format='localized'),
             'client':st.column_config.TextColumn('Submission client',width='medium'),
-            'missing_recording_mbid':st.column_config.NumberColumn('Without usable MBID',format='localized'),
+            'missing_recording_mbid':st.column_config.NumberColumn('Without usable submitted MBID',format='localized'),
             'total_listens':st.column_config.NumberColumn('Listens',format='localized'),
             'distinct_accounts':st.column_config.NumberColumn('Accounts',format='localized'),
             'affected_accounts':st.column_config.NumberColumn('Affected accounts',format='localized')}
@@ -94,7 +95,7 @@ def table_config():
 
 def shortlist(ranked, size):
     st.subheader('Screen clients to investigate')
-    st.write('Compare affected-account reach and listens without a usable recording MBID. Select a row or point to inspect a candidate.')
+    st.write('Compare affected-account reach and listens submitted without a usable recording MBID. Select a row or point to inspect a candidate.')
     st.caption('Screening rank is not verified outreach eligibility. Confirm ownership and a contact route separately; an unknown classification is not a verified client type.')
     if ranked.empty:
         st.info('No named clients meet these filters. Lower the minimum accounts, include importers, or widen the playback dates.')
@@ -102,7 +103,7 @@ def shortlist(ranked, size):
     a,b,c = st.columns(3)
     a.metric('Eligible clients',f'{len(ranked):,}')
     b.metric('Observed listens · eligible clients',f'{ranked.total_listens.sum():,}')
-    c.metric('Without usable recording MBID',f'{ranked.missing_recording_mbid.sum():,}')
+    c.metric('Without usable submitted MBID',f'{ranked.missing_recording_mbid.sum():,}')
     ranked = ranked.assign(outreach_status='Not verified')
     cols = ['rank','client','client_type','outreach_status','score','total_listens','distinct_accounts','affected_accounts',
             'missing_recording_mbid','absent_recording_mbid','invalid_recording_mbid','coverage']
@@ -121,7 +122,7 @@ def shortlist(ranked, size):
     selection = alt.selection_point(name='candidate',fields=['client'],on='click',clear='dblclick')
     chart = alt.Chart(ranked).mark_circle(opacity=.75,stroke='white',strokeWidth=1).encode(
         x=alt.X('affected_accounts:Q',title='Affected accounts',scale=alt.Scale(zero=True)),
-        y=alt.Y('missing_recording_mbid:Q',title='Listens without a usable recording MBID',scale=alt.Scale(zero=True)),
+        y=alt.Y('missing_recording_mbid:Q',title='Listens without a usable submitted MBID',scale=alt.Scale(zero=True)),
         size=alt.Size('total_listens:Q',title='Listens',scale=alt.Scale(range=[55,1000])),
         color=alt.Color('client_type:N',title='Classification',scale=alt.Scale(domain=['regular','importer','unknown'],range=['#398b7d','#d38753','#7b83a6'])),
         tooltip=['client','client_type',alt.Tooltip('distinct_accounts:Q',format=',.0f'),
@@ -185,6 +186,9 @@ def detail(row,versions,weeks,sensitivity,distribution=None,scope=None):
         st.caption(SMALL_GROUP_EXPLANATION)
         plot = weeks.copy()
         plot['week_start'] = pd.to_datetime(plot.week_start)
+        observed = plot.loc[plot.total_listens.notna(), 'week_start']
+        if not observed.empty:
+            plot = plot.loc[plot.week_start.between(observed.min(), observed.max())].copy()
         # Segment IDs prohibit line interpolation across unavailable weeks.
         plot['segment'] = plot.coverage.isna().cumsum().astype(str)
         base = alt.Chart(plot).encode(x=alt.X('week_start:T',title='UTC week beginning Monday'))
@@ -201,9 +205,9 @@ def detail(row,versions,weeks,sensitivity,distribution=None,scope=None):
                      alt.Tooltip('coverage:Q',title='Coverage',format='.1%'),
                      alt.Tooltip('total_listens:Q',title='Listens',format=',.0f'),
                      alt.Tooltip('coverage_note:N',title='Coverage caution')])
-        st.altair_chart(alt.vconcat(counts,cov).resolve_scale(color='independent'),width='stretch')
+        st.altair_chart(alt.vconcat(counts,cov).resolve_scale(x='shared',color='independent'),width='stretch')
         st.dataframe(weeks,hide_index=True,column_config=table_config(),width='stretch')
-        st.caption('Unavailable weeks are gaps, not measured zero coverage. Edge weeks may be partial.')
+        st.caption('Both charts use the same dates, from the first to the last observed week. Unavailable weeks are gaps, not measured zero coverage. Edge weeks may be partial.')
     st.markdown('**Ranking sensitivity**')
     st.dataframe(sensitivity.loc[sensitivity.client == row['client']],hide_index=True,width='stretch',column_config=table_config())
     st.caption(FORMULA)
