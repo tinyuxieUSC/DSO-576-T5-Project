@@ -1,7 +1,7 @@
 """Pure aggregate calculations; no file, identifier, or UI access."""
 from __future__ import annotations
 import math
-from decimal import Decimal, ROUND_CEILING
+from decimal import Decimal, ROUND_CEILING, ROUND_HALF_EVEN
 import pandas as pd
 from .data_rules import NOT_REPORTED
 
@@ -66,7 +66,9 @@ def estimate_scenarios(metrics: pd.DataFrame, clients: list[str], target: float)
         result['minimum_additions_to_target'] = pd.Series(dtype='int64')
         return result
     result['additional_tagged_listens'] = result.apply(
-        lambda r: round(min(r.missing_recording_mbid, max(0, target * r.total_listens - r.with_recording_mbid))), axis=1).astype('int64')
+        lambda r: int(min(Decimal(int(r.missing_recording_mbid)), max(Decimal(0),
+            Decimal(str(target)) * int(r.total_listens) - int(r.with_recording_mbid)))
+            .to_integral_value(rounding=ROUND_HALF_EVEN)), axis=1).astype('int64')
     result['achieved_coverage'] = result.apply(
         lambda r: (r.with_recording_mbid + r.additional_tagged_listens) / r.total_listens if r.total_listens else 0.0,
         axis=1)
