@@ -90,6 +90,33 @@ def test_portable_launcher_recovers_after_host_refreshes_source_timestamp(tmp_pa
     assert len(app.tabs)==4
 
 
+def test_timestamp_recovery_check_fails_without_timestamp_cache_key(tmp_path):
+    import os
+    import shutil
+    original = Path(__file__).resolve().parents[2]
+    shutil.copy2(original/'streamlit_app.py',tmp_path/'streamlit_app.py')
+    launcher=tmp_path/'streamlit_app.py'
+    source_text=launcher.read_text()
+    assert 'prepare_demo(signature)' in source_text
+    # Mutation: a constant cache key removes the timestamp-based invalidation.
+    launcher.write_text(source_text.replace('prepare_demo(signature)', 'prepare_demo(())'))
+    app_dir=tmp_path/'outreach-app'
+    app_dir.mkdir()
+    for filename in ['app.py','config.cloud.toml']:
+        shutil.copy2(original/'outreach-app'/filename,app_dir/filename)
+    shutil.copytree(original/'outreach-app/outreach',app_dir/'outreach',ignore=shutil.ignore_patterns('__pycache__'))
+    shutil.copytree(original/'outreach-app/demo-input',app_dir/'demo-input')
+    app=AppTest.from_file(launcher,default_timeout=60).run()
+    assert not app.exception
+    assert len(app.tabs)==4
+    source=app_dir/'demo-input/listens_20260904.csv'
+    stat=source.stat()
+    os.utime(source,ns=(stat.st_atime_ns,stat.st_mtime_ns+1000000))
+    app.run()
+    assert not app.exception
+    assert any('Input changed:' in item.value for item in app.error)
+
+
 def test_account_distribution_deduplicates_dates_and_versions(fixture_data, january):
     # alpha: a1 has 15 missing across dates, a2 has zero, a3 has 5, a10 has 1.
     assert get_account_distribution(fixture_data,january,'alpha') == {'zero':1,'one':1,'multiple':2}

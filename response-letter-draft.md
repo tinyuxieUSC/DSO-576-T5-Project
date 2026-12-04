@@ -30,9 +30,9 @@ This is a working document, not the final response letter. Open items and propos
 
 **R8.1(a): OPEN.** Remove the remaining notes to the team from the final `validation.pdf` and README once all required files have been assembled.
 
-**R8.1(b): PARTIAL.** The code on main changes approximate scenario additions to exact decimal arithmetic with ties to even; the case of 7% of 150 gives 10 approximate additions and 11 minimum additions. The regression test passes locally. Verify the live deployment and ensure the final report matches the implementation.
+**R8.1(b): PARTIAL.** The code uses exact decimal arithmetic with ties to even for approximate additions; 7% of 150 gives 10 approximate additions and 11 minimum additions. The dedicated regression test passes locally, and the live opening screen was checked. The final report's formula and example match the code. A live UI reproduction of the 7%-of-150 tie case is not available from the bundled sample.
 
-**R8.1(c): OPEN.** Remove or accurately revise the “deployment update recovery” claim in the final report unless a test is shown to fail when the timestamp fix is removed.
+**R8.1(c): COMPLETE IN REPOSITORY.** The launcher test passes after an input timestamp refresh. A new mutation test removes the timestamp cache key and confirms the app then reports the stale prepared input. The validation report now describes both checks accurately. The full suite reports 39 passed, 1 skipped; rerun after the final merge.
 
 **R9.1:** In Client detail, version and weekly coverage for fewer than five listens is hidden while the number of listens remains visible. The screen explains the rule. On the live app, Navidrome version 0.60.2 has 3 listens and hidden coverage; version 0.63.0 has 5 listens and 40% coverage. `test_small_group_coverage.py` checks 1, 2, 4, 5 and 100 listens and weekly coverage. Verify again on the final deployment.
 
