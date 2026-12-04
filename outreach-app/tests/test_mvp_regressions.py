@@ -123,3 +123,12 @@ def test_sample_screen_shows_team_case_findings(portable_ui):
     versions=next(d.value for d in app.dataframe if list(d.value.columns) ==
                   ['client_version','total_listens','missing_recording_mbid','coverage','coverage_note'])
     assert versions.iloc[0].missing_recording_mbid == 295
+
+
+def test_approximate_additions_use_decimal_ties_to_even():
+    metrics = pd.DataFrame([{'client':'tie', 'total_listens':150,
+                             'with_recording_mbid':0, 'missing_recording_mbid':150}])
+    row = estimate_scenarios(metrics, ['tie'], .07).iloc[0]
+    assert row.additional_tagged_listens == 10
+    assert row.minimum_additions_to_target == 11
+    assert row.achieved_coverage == 10 / 150
