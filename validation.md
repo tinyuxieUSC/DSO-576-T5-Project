@@ -185,9 +185,12 @@ To see whether tests detect wrong calculations, we made one deliberate change at
 | Minimum scenario additions | Add one to the ceiling | `test_minimum_reaches_target_and_one_fewer_does_not`: the extra addition fails the minimum condition. |
 | Approximate additions | Do not subtract valid IDs | `test_exact_january`: 21 instead of 15. |
 | Small-group coverage display | Change the cutoff from 5 to 2 | `test_detail_hides_small_group_coverage_and_keeps_counts` fails because groups of 2 and 4 are no longer hidden. |
+| Distinct accounts | Add one to each count | `test_exact_january`: 5 instead of 4. |
+| Achieved coverage | Omit the hypothetical additions | `test_minimum_reaches_target_and_one_fewer_does_not`: 0 instead of 5 / 520. |
+| Account distribution | Swap zero and one categories | `test_sample_screen_shows_team_case_findings`: 279 / 401 instead of 401 / 279. |
 | Weekly chart | Turn stacking back on | `test_weekly_bars_do_not_stack_and_use_plain_language` fails: stack is `zero`, not `None`. |
 
-This evidence is partial: the team must identify every main result in the final app, add missing mistake-detection evidence (including any distinct-account, weekly, version, distribution, and achieved-coverage results treated as main results), repeat against the final code, and include the evidence in the final `validation.pdf`. Do not claim R3.1 complete until those checks are done.
+This evidence is partial: the team must identify every main result in the final app, add missing mistake-detection evidence (including any weekly or version results treated as main results), repeat against the final code, and include the evidence in the final `validation.pdf`. Do not claim R3.1 complete until those checks are done.
 
 ### Reproduce and interpret the evidence
 
