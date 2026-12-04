@@ -132,3 +132,12 @@ def test_approximate_additions_use_decimal_ties_to_even():
     assert row.additional_tagged_listens == 10
     assert row.minimum_additions_to_target == 11
     assert row.achieved_coverage == 10 / 150
+
+
+def test_opening_shortlist_totals_match_sample(portable_ui):
+    app = AppTest.from_file(Path('app.py').resolve(), default_timeout=30).run()
+    assert not app.exception
+    metrics = {item.label: item.value for item in app.metric}
+    assert metrics['Eligible clients'] == '5'
+    assert metrics['Observed listens · eligible clients'] == '3,121'
+    assert metrics['Without usable recording MBID'] == '2,652'
