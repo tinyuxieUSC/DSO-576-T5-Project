@@ -28,7 +28,7 @@ This is a working document, not the final response letter. Open items and propos
 
 **R6.1(a)–(e):** Part 4 now records the five hardening categories, what was tried, findings, and fixes or data limits. The R6 addendum is also in `outreach-app/R6-hardening.md`. The current app retains the team's R9 rule that hides coverage below five listens while keeping the counts and caution visible; `test_r6_tiny_group_hardening.py` checks that behavior for version and weekly groups. A clean checkout at commit `ac981eb` reported 40 passed and one skipped; the skipped test needs separately prepared full data. The live hosted app was not browser-checked during this run.
 
-**R7.1: OPEN.** Record a new demo of the final live app, with its address bar shown, and include the actual video file as directed in the assignment. No final video is claimed here.
+**R7.1: COMPLETED.** A new 4-minute-37-second demo of the final live app was recorded with clear narration. It compares Pano Scrobbler and Navidrome and recommends investigating Pano Scrobbler first. The browser address bar and correct live-app URL are visible throughout. The actual video will be delivered separately as `demo.mov` to the teammate responsible for including it in the final submission ZIP. The professor can verify the live-app demonstration, comparison, and recommendation in that video.
 
 **R8.1(a): OPEN.** Remove the remaining notes to the team from the final `validation.pdf` and README once all required files have been assembled.
 
