@@ -1,11 +1,11 @@
 # R6 hardening check record
 
-Checked December 3, 2026 after pulling the latest `main`, against its portable sample data. These are local checks; the hosted Streamlit page could not be opened with the available browser tool. `validation.pdf` was intentionally skipped at the user's request.
+Checked December 3, 2026 after pulling the latest `main`, against its portable sample data. These are local checks; the hosted Streamlit page could not be opened with the available browser tool.
 
 ## Heavy everyday use
 
-- Final run of `./.venv/bin/python -m pytest -q` from `outreach-app`: **43 passed, 1 skipped in 9.59s**. The skip is `test_full_mode_ui`, because there is no prepared full-mode cache.
-- Ran a local Streamlit `AppTest` interaction sequence in a different order: changed the reach slider, chose three comparison clients, disabled importer exclusion, set the minimum to 100,000,000, then restored it to 5. No Streamlit exceptions occurred. The huge minimum produced the app's explicit “No named clients meet these filters” message; lowering it restored 27 eligible choices.
+- A clean checkout of commit `ac981eb` reported **40 passed, 1 skipped in 12.38s**. The skip is `test_full_mode_ui`, because there is no prepared full-mode cache.
+- Before pulling the latest `main`, a local Streamlit `AppTest` interaction sequence changed the reach slider, chose three comparison clients, disabled importer exclusion, set the minimum to 100,000,000, then restored it to 5. No exceptions occurred. The huge minimum produced the app's explicit “No named clients meet these filters” message; lowering it restored 27 eligible choices.
 - Existing `test_app_interactions` and `test_ui_controls_do_not_read_raw_sources` exercise shortlist selection, comparisons, sliders, a high minimum, and reruns without raw-file reads.
 - I did not exercise every control in a real browser or measure browser/network latency.
 
@@ -43,13 +43,13 @@ Test suite:
 ```text
 cd outreach-app
 ./.venv/bin/python -m pytest -q
-43 passed, 1 skipped in 9.59s
+40 passed, 1 skipped in 12.38s
 ./.venv/bin/python -m pytest -q tests/test_r6_tiny_group_hardening.py
 2 passed in 0.40s
 ```
 
-The AppTest and data checks were run as inline Python scripts using `streamlit.testing.v1.AppTest`, `load_config`, `open_prepared`, `get_client_metrics`, `get_version_metrics`, and `get_weekly_metrics`. The values recorded above are their printed outputs. A new UI regression test checks that both section warnings appear and the tables retain listen counts. No live browser check was available through the current browser tool.
+The AppTest and data checks were run as inline Python scripts using `streamlit.testing.v1.AppTest`, `load_config`, `open_prepared`, `get_client_metrics`, `get_version_metrics`, and `get_weekly_metrics`. The values recorded above are their printed outputs. The new R6 regression tests exercise the current hide-under-five rule and preserve count/caution evidence. No live browser check was available through the current browser tool.
 
 ## Deployment
 
-The R6 changes are the check record and its regression test; the low-count display policy is already in the pulled app code. The live deployment was not checked or updated in this run.
+The R6 changes are the check record and its regression test; the low-count display policy is already in the pulled app code. `validation.pdf` now includes the R6 addendum. The live deployment was not checked or updated in this run.

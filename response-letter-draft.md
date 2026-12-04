@@ -14,7 +14,7 @@ This is a working document, not the final response letter. Open items and propos
 
 **R2.1(b):** When filters remove a selected client, a persistent notice identifies the client, the affected selections, active filters, and last displayed account count. Selecting Web Scrobbler in both controls and raising the minimum to 400 produces the notice. See `test_filter_removals_are_explained_and_persist_across_reruns`.
 
-**R3.1:** The R3 supplement to part 4 of `validation.pdf` lists the opening-view and case main results and shows failing-test excerpts after deliberate calculation errors in a disposable copy. The full captured outputs are in `evidence/r3-mutation-output.txt`. A baseline run of the updated suite reported 38 passed and one skipped; the skipped test needs separately prepared full data. The final video was not yet available for review, so any additional result it uses must be checked after the video is completed. R4's original-data verification is separate.
+**R3.1:** The R3 supplement to part 4 of `validation.pdf` lists the opening-view and case main results and shows failing-test excerpts after deliberate calculation errors in a disposable copy. The full captured outputs are in `evidence/r3-mutation-output.txt`. A clean checkout at commit `ac981eb` reported 40 passed and one skipped; the skipped test needs separately prepared full data. The final video was not yet available for review, so any additional result it uses must be checked after the video is completed. R4's original-data verification is separate.
 
 **R4.1: OPEN.** The independent audit currently starts with the bundled course sample, which does not by itself establish equality to the publisher's original 2026-09-03/04 daily file. A different original daily dump is available locally, but it cannot be represented as the original file underlying the app. Obtain the matching original file or another input permitted by the instructions, implement the independent check, and document its provenance and command.
 
@@ -24,7 +24,7 @@ This is a working document, not the final response letter. Open items and propos
 
 **R5.1(a)–(b): OPEN.** Part 1 needs a specific same-decision comparison with what an outreach coordinator uses today, what the app adds, and where the other tool or practice is better. The team must assess the proposed user and claims.
 
-**R6.1(a)–(e): OPEN.** Part 4 needs the five hardening categories: heavy everyday use, unusual selections, tiny groups, data problems, and consistency. For each, record what was tried, what was found, and the fix or evidenced inherent limit. Existing tests and the live R2/R9 checks provide partial evidence but do not complete this report.
+**R6.1(a)–(e):** Part 4 now records the five hardening categories, what was tried, findings, and fixes or data limits. The R6 addendum is also in `outreach-app/R6-hardening.md`. The current app retains the team's R9 rule that hides coverage below five listens while keeping the counts and caution visible; `test_r6_tiny_group_hardening.py` checks that behavior for version and weekly groups. A clean checkout at commit `ac981eb` reported 40 passed and one skipped; the skipped test needs separately prepared full data. The live hosted app was not browser-checked during this run.
 
 **R7.1: OPEN.** Record a new demo of the final live app, with its address bar shown, and include the actual video file as directed in the assignment. No final video is claimed here.
 
