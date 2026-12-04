@@ -64,7 +64,19 @@ def briefing_markdown(table, metadata):
 
 
 def table_config():
-    return {'coverage':st.column_config.NumberColumn('Coverage',format='percent',step=0.000001,width='small'),
+    return {'rank':st.column_config.NumberColumn('Rank'),
+            'client_type':st.column_config.TextColumn('Client classification'),
+            'outreach_status':st.column_config.TextColumn('Outreach status'),
+            'client_version':st.column_config.TextColumn('Client version'),
+            'with_recording_mbid':st.column_config.NumberColumn('With usable MBID',format='localized'),
+            'unknown_account_listens':st.column_config.NumberColumn('Listens with unknown account',format='localized'),
+            'unknown_version_listens':st.column_config.NumberColumn('Listens with unknown version',format='localized'),
+            'first_play_date':st.column_config.DateColumn('First playback date'),
+            'last_play_date':st.column_config.DateColumn('Last playback date'),
+            'reach_weight':st.column_config.NumberColumn('Affected-account reach weight',format='percent'),
+            'week_start':st.column_config.DateColumn('Week beginning (UTC)'),
+            'partial_week':st.column_config.CheckboxColumn('Partial week'),
+            'coverage':st.column_config.NumberColumn('Coverage',format='percent',step=0.000001,width='small'),
             'coverage_note':st.column_config.TextColumn('Coverage caution'),
             'score':st.column_config.NumberColumn('Score',format='%.3f'),
             'target_coverage':st.column_config.NumberColumn('Target',format='percent',step=0.000001),
@@ -176,9 +188,13 @@ def detail(row,versions,weeks,sensitivity,distribution=None,scope=None):
         # Segment IDs prohibit line interpolation across unavailable weeks.
         plot['segment'] = plot.coverage.isna().cumsum().astype(str)
         base = alt.Chart(plot).encode(x=alt.X('week_start:T',title='UTC week beginning Monday'))
-        counts = base.transform_fold(['total_listens','missing_recording_mbid'],as_=['measure','listens']).mark_bar().encode(
-            y=alt.Y('listens:Q',title='Observed listens'),xOffset='measure:N',color='measure:N',
-            tooltip=['week_start:T','measure:N','listens:Q','partial_week:N'])
+        counts = base.transform_fold(['total_listens','missing_recording_mbid'],as_=['measure','listens']).transform_calculate(
+            label="datum.measure === 'total_listens' ? 'Total listens' : 'Without usable recording MBID'"
+        ).mark_bar(opacity=0.7).encode(
+            y=alt.Y('listens:Q',title='Observed listens',stack=None),
+            color=alt.Color('label:N',title='Listen count'),
+            tooltip=[alt.Tooltip('week_start:T',title='Week'),alt.Tooltip('label:N',title='Measure'),
+                     alt.Tooltip('listens:Q',title='Listens'),alt.Tooltip('partial_week:N',title='Partial week')])
         cov = base.mark_line(point=True,color='#398b7d').encode(
             y=alt.Y('coverage:Q',axis=alt.Axis(format='%'),title='Coverage'),detail='segment:N',
             tooltip=[alt.Tooltip('week_start:T',title='Week'),
@@ -189,7 +205,7 @@ def detail(row,versions,weeks,sensitivity,distribution=None,scope=None):
         st.dataframe(weeks,hide_index=True,column_config=table_config(),width='stretch')
         st.caption('Unavailable weeks are gaps, not measured zero coverage. Edge weeks may be partial.')
     st.markdown('**Ranking sensitivity**')
-    st.dataframe(sensitivity.loc[sensitivity.client == row['client']],hide_index=True,width='stretch')
+    st.dataframe(sensitivity.loc[sensitivity.client == row['client']],hide_index=True,width='stretch',column_config=table_config())
     st.caption(FORMULA)
 
 
