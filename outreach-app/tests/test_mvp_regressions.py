@@ -121,5 +121,5 @@ def test_sample_screen_shows_team_case_findings(portable_ui):
     dist=next(d.value for d in app.dataframe if {'Zero','One','Two or more'} <= set(d.value.columns))
     assert dist.iloc[0].to_dict() == {'Zero':401,'One':279,'Two or more':39}
     versions=next(d.value for d in app.dataframe if list(d.value.columns) ==
-                  ['client_version','total_listens','missing_recording_mbid','coverage'])
+                  ['client_version','total_listens','missing_recording_mbid','coverage','coverage_note'])
     assert versions.iloc[0].missing_recording_mbid == 295

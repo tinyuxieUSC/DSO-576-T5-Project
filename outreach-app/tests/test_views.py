@@ -49,7 +49,7 @@ def test_app_interactions(monkeypatch, portable_ui):
     assert app.selectbox[0].value is None
 
 
-def test_filter_removals_are_explained_and_persist_across_reruns(monkeypatch):
+def test_filter_removals_are_explained_and_persist_across_reruns(monkeypatch, portable_ui):
     monkeypatch.setattr(sys,'argv',['app.py'])
     app=AppTest.from_file(Path('app.py').resolve(),default_timeout=30).run()
     assert not app.exception
@@ -143,7 +143,7 @@ def test_invalid_minimum_accounts_keeps_previous_results_and_explains_value(monk
     assert any('gamma' in d.value.client.tolist() for d in app.dataframe if 'client' in d.value)
 
 
-def test_ui_controls_do_not_read_raw_sources(monkeypatch):
+def test_ui_controls_do_not_read_raw_sources(monkeypatch, portable_ui):
     monkeypatch.setattr(sys,'argv',['app.py'])
     original=Path.open
     def guard(self,*args,**kwargs):

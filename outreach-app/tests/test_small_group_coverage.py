@@ -51,3 +51,14 @@ def test_weekly_coverage_shows_denominator_and_warning_in_tooltip():
     fields = {entry['field'] for entry in tooltip}
     assert {'week_start', 'coverage', 'total_listens', 'coverage_note'} <= fields
     assert any('Coverage is hidden' in caption.value for caption in app.caption)
+
+
+def test_weekly_bars_do_not_stack_and_use_plain_language():
+    app = AppTest.from_string(SOURCE).run()
+    assert not app.exception
+    spec = json.loads(app.get('vega_lite_chart')[-1].proto.spec)
+    counts = spec['vconcat'][0]
+    assert counts['encoding']['y']['stack'] is None
+    assert counts['encoding']['color']['field'] == 'label'
+    assert 'Total listens' in str(counts['transform'])
+    assert 'Without usable recording MBID' in str(counts['transform'])
