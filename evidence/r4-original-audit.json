@@ -1,0 +1,1056 @@
+{
+  "account_distribution": {
+    "multiple": 184,
+    "one": 110,
+    "zero": 324
+  },
+  "eligible_clients": {
+    "listenbrainz": {
+      "absent_recording_mbid": 1618,
+      "affected_accounts": 182,
+      "client_type": "unknown",
+      "coverage": 0.0,
+      "distinct_accounts": 182,
+      "first_play_date": "2026-11-26",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1618,
+      "total_listens": 1618,
+      "with_recording_mbid": 0
+    },
+    "listenbrainz android": {
+      "absent_recording_mbid": 480,
+      "affected_accounts": 206,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 206,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 480,
+      "total_listens": 480,
+      "with_recording_mbid": 0
+    },
+    "navidrome": {
+      "absent_recording_mbid": 620,
+      "affected_accounts": 294,
+      "client_type": "regular",
+      "coverage": 0.5516992046276211,
+      "distinct_accounts": 618,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 620,
+      "total_listens": 1383,
+      "with_recording_mbid": 763
+    },
+    "pano scrobbler": {
+      "absent_recording_mbid": 754,
+      "affected_accounts": 318,
+      "client_type": "regular",
+      "coverage": 0.003963011889035667,
+      "distinct_accounts": 319,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 754,
+      "total_listens": 757,
+      "with_recording_mbid": 3
+    },
+    "web scrobbler": {
+      "absent_recording_mbid": 338,
+      "affected_accounts": 107,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 107,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 338,
+      "total_listens": 338,
+      "with_recording_mbid": 0
+    }
+  },
+  "ranking": {
+    "0.0": [
+      {
+        "client": "listenbrainz",
+        "rank": 1,
+        "score": 1.0
+      },
+      {
+        "client": "pano scrobbler",
+        "rank": 2,
+        "score": 0.896767088124468
+      },
+      {
+        "client": "navidrome",
+        "rank": 3,
+        "score": 0.8703261954628239
+      },
+      {
+        "client": "listenbrainz android",
+        "rank": 4,
+        "score": 0.8357553042127956
+      },
+      {
+        "client": "web scrobbler",
+        "rank": 5,
+        "score": 0.7884091867803604
+      }
+    ],
+    "0.5": [
+      {
+        "client": "listenbrainz",
+        "rank": 1,
+        "score": 0.951805157883232
+      },
+      {
+        "client": "pano scrobbler",
+        "rank": 2,
+        "score": 0.948383544062234
+      },
+      {
+        "client": "navidrome",
+        "rank": 3,
+        "score": 0.9283796498759503
+      },
+      {
+        "client": "listenbrainz android",
+        "rank": 4,
+        "score": 0.8803704557438548
+      },
+      {
+        "client": "web scrobbler",
+        "rank": 5,
+        "score": 0.8002736328763598
+      }
+    ],
+    "1.0": [
+      {
+        "client": "pano scrobbler",
+        "rank": 1,
+        "score": 1.0
+      },
+      {
+        "client": "navidrome",
+        "rank": 2,
+        "score": 0.9864331042890768
+      },
+      {
+        "client": "listenbrainz android",
+        "rank": 3,
+        "score": 0.9249856072749137
+      },
+      {
+        "client": "listenbrainz",
+        "rank": 4,
+        "score": 0.9036103157664639
+      },
+      {
+        "client": "web scrobbler",
+        "rank": 5,
+        "score": 0.8121380789723591
+      }
+    ]
+  },
+  "record_inspection": [
+    {
+      "account_present": true,
+      "client": "listenbrainz",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "NOT_REPORTED"
+    },
+    {
+      "account_present": true,
+      "client": "listenbrainz",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "NOT_REPORTED"
+    },
+    {
+      "account_present": true,
+      "client": "listenbrainz",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "NOT_REPORTED"
+    },
+    {
+      "account_present": true,
+      "client": "pano scrobbler",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "4.47"
+    },
+    {
+      "account_present": true,
+      "client": "pano scrobbler",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "4.47"
+    },
+    {
+      "account_present": true,
+      "client": "pano scrobbler",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "4.47"
+    },
+    {
+      "account_present": true,
+      "client": "navidrome",
+      "playback_date": "2026-12-03",
+      "recording_mbid_status": "valid",
+      "version": "0.64.2 (10114574)"
+    },
+    {
+      "account_present": true,
+      "client": "navidrome",
+      "playback_date": "2026-12-03",
+      "recording_mbid_status": "missing",
+      "version": "0.65.0 (b2debbb3)"
+    },
+    {
+      "account_present": true,
+      "client": "navidrome",
+      "playback_date": "2026-12-03",
+      "recording_mbid_status": "missing",
+      "version": "0.65.0 (b2debbb3)"
+    },
+    {
+      "account_present": true,
+      "client": "listenbrainz android",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "2.16.1.0"
+    },
+    {
+      "account_present": true,
+      "client": "listenbrainz android",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "2.16.1.0"
+    },
+    {
+      "account_present": true,
+      "client": "listenbrainz android",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "2.16.1.0"
+    },
+    {
+      "account_present": true,
+      "client": "web scrobbler",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "3.24.0"
+    },
+    {
+      "account_present": true,
+      "client": "web scrobbler",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "3.24.0"
+    },
+    {
+      "account_present": true,
+      "client": "web scrobbler",
+      "playback_date": "2026-12-02",
+      "recording_mbid_status": "missing",
+      "version": "3.24.0"
+    }
+  ],
+  "scenarios": {
+    "0.01": {
+      "listenbrainz": {
+        "achieved_coverage": 0.009888751545117428,
+        "additional_tagged_listens": 16,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 17,
+        "target_coverage": 0.01,
+        "total_listens": 1618,
+        "with_recording_mbid": 0
+      },
+      "listenbrainz android": {
+        "achieved_coverage": 0.010416666666666666,
+        "additional_tagged_listens": 5,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 5,
+        "target_coverage": 0.01,
+        "total_listens": 480,
+        "with_recording_mbid": 0
+      },
+      "navidrome": {
+        "achieved_coverage": 0.5516992046276211,
+        "additional_tagged_listens": 0,
+        "coverage": 0.5516992046276211,
+        "minimum_additions_to_target": 0,
+        "target_coverage": 0.01,
+        "total_listens": 1383,
+        "with_recording_mbid": 763
+      },
+      "pano scrobbler": {
+        "achieved_coverage": 0.010568031704095112,
+        "additional_tagged_listens": 5,
+        "coverage": 0.003963011889035667,
+        "minimum_additions_to_target": 5,
+        "target_coverage": 0.01,
+        "total_listens": 757,
+        "with_recording_mbid": 3
+      },
+      "web scrobbler": {
+        "achieved_coverage": 0.008875739644970414,
+        "additional_tagged_listens": 3,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 4,
+        "target_coverage": 0.01,
+        "total_listens": 338,
+        "with_recording_mbid": 0
+      }
+    },
+    "0.75": {
+      "listenbrainz": {
+        "achieved_coverage": 0.7503090234857849,
+        "additional_tagged_listens": 1214,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 1214,
+        "target_coverage": 0.75,
+        "total_listens": 1618,
+        "with_recording_mbid": 0
+      },
+      "listenbrainz android": {
+        "achieved_coverage": 0.75,
+        "additional_tagged_listens": 360,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 360,
+        "target_coverage": 0.75,
+        "total_listens": 480,
+        "with_recording_mbid": 0
+      },
+      "navidrome": {
+        "achieved_coverage": 0.749819233550253,
+        "additional_tagged_listens": 274,
+        "coverage": 0.5516992046276211,
+        "minimum_additions_to_target": 275,
+        "target_coverage": 0.75,
+        "total_listens": 1383,
+        "with_recording_mbid": 763
+      },
+      "pano scrobbler": {
+        "achieved_coverage": 0.750330250990753,
+        "additional_tagged_listens": 565,
+        "coverage": 0.003963011889035667,
+        "minimum_additions_to_target": 565,
+        "target_coverage": 0.75,
+        "total_listens": 757,
+        "with_recording_mbid": 3
+      },
+      "web scrobbler": {
+        "achieved_coverage": 0.7514792899408284,
+        "additional_tagged_listens": 254,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 254,
+        "target_coverage": 0.75,
+        "total_listens": 338,
+        "with_recording_mbid": 0
+      }
+    },
+    "1.0": {
+      "listenbrainz": {
+        "achieved_coverage": 1.0,
+        "additional_tagged_listens": 1618,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 1618,
+        "target_coverage": 1.0,
+        "total_listens": 1618,
+        "with_recording_mbid": 0
+      },
+      "listenbrainz android": {
+        "achieved_coverage": 1.0,
+        "additional_tagged_listens": 480,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 480,
+        "target_coverage": 1.0,
+        "total_listens": 480,
+        "with_recording_mbid": 0
+      },
+      "navidrome": {
+        "achieved_coverage": 1.0,
+        "additional_tagged_listens": 620,
+        "coverage": 0.5516992046276211,
+        "minimum_additions_to_target": 620,
+        "target_coverage": 1.0,
+        "total_listens": 1383,
+        "with_recording_mbid": 763
+      },
+      "pano scrobbler": {
+        "achieved_coverage": 1.0,
+        "additional_tagged_listens": 754,
+        "coverage": 0.003963011889035667,
+        "minimum_additions_to_target": 754,
+        "target_coverage": 1.0,
+        "total_listens": 757,
+        "with_recording_mbid": 3
+      },
+      "web scrobbler": {
+        "achieved_coverage": 1.0,
+        "additional_tagged_listens": 338,
+        "coverage": 0.0,
+        "minimum_additions_to_target": 338,
+        "target_coverage": 1.0,
+        "total_listens": 338,
+        "with_recording_mbid": 0
+      }
+    }
+  },
+  "selected_client": "navidrome",
+  "selection": {
+    "exclude_importers": true,
+    "minimum_accounts": 100,
+    "playback_end": "2026-12-03",
+    "playback_start": "2012-12-21",
+    "reach_weight": 0.5
+  },
+  "source": {
+    "archive": "listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst",
+    "publisher_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2828-20261204-000003-incremental/listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst",
+    "records_read": 100000,
+    "scope": "first N records in publisher listens/0.listens",
+    "sha256": "8ef9e7880905c1cd2c3b8e45b67d02f18ef1c61f88850af238af28d90ad651b9"
+  },
+  "versions": {
+    "0.54.5 (287079a9)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 2,
+      "version": "0.54.5 (287079a9)",
+      "with_recording_mbid": 2
+    },
+    "0.54.5-SNAPSHOT (74348a34)": {
+      "absent_recording_mbid": 4,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 4,
+      "total_listens": 4,
+      "version": "0.54.5-SNAPSHOT (74348a34)",
+      "with_recording_mbid": 0
+    },
+    "0.55.1 (beb768cd)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.5,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1,
+      "total_listens": 2,
+      "version": "0.55.1 (beb768cd)",
+      "with_recording_mbid": 1
+    },
+    "0.55.2 (a057a680)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 2,
+      "version": "0.55.2 (a057a680)",
+      "with_recording_mbid": 2
+    },
+    "0.57.0 (4909232e)": {
+      "absent_recording_mbid": 2,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 2,
+      "total_listens": 2,
+      "version": "0.57.0 (4909232e)",
+      "with_recording_mbid": 0
+    },
+    "0.58.0 (9dbe0c18)": {
+      "absent_recording_mbid": 3,
+      "affected_accounts": 3,
+      "client_type": "regular",
+      "coverage": 0.6666666666666666,
+      "distinct_accounts": 6,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 3,
+      "total_listens": 9,
+      "version": "0.58.0 (9dbe0c18)",
+      "with_recording_mbid": 6
+    },
+    "0.58.0 (source_archive)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 2,
+      "version": "0.58.0 (source_archive)",
+      "with_recording_mbid": 2
+    },
+    "0.59.0 (cc3cca60)": {
+      "absent_recording_mbid": 5,
+      "affected_accounts": 2,
+      "client_type": "regular",
+      "coverage": 0.6428571428571429,
+      "distinct_accounts": 6,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 5,
+      "total_listens": 14,
+      "version": "0.59.0 (cc3cca60)",
+      "with_recording_mbid": 9
+    },
+    "0.60.0 (0c8f2a55)": {
+      "absent_recording_mbid": 5,
+      "affected_accounts": 2,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 2,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 5,
+      "total_listens": 5,
+      "version": "0.60.0 (0c8f2a55)",
+      "with_recording_mbid": 0
+    },
+    "0.60.3 (0.60.3-r1)": {
+      "absent_recording_mbid": 2,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 2,
+      "total_listens": 2,
+      "version": "0.60.3 (0.60.3-r1)",
+      "with_recording_mbid": 0
+    },
+    "0.60.3 (34c6f12a)": {
+      "absent_recording_mbid": 10,
+      "affected_accounts": 5,
+      "client_type": "regular",
+      "coverage": 0.4117647058823529,
+      "distinct_accounts": 7,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 10,
+      "total_listens": 17,
+      "version": "0.60.3 (34c6f12a)",
+      "with_recording_mbid": 7
+    },
+    "0.60.3-SNAPSHOT (pr-5095/0cdbb2ea)": {
+      "absent_recording_mbid": 4,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.6363636363636364,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 4,
+      "total_listens": 11,
+      "version": "0.60.3-SNAPSHOT (pr-5095/0cdbb2ea)",
+      "with_recording_mbid": 7
+    },
+    "0.61.0 (c5bb920b)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 2,
+      "version": "0.61.0 (c5bb920b)",
+      "with_recording_mbid": 2
+    },
+    "0.61.1 (e7c7cba8)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1,
+      "total_listens": 1,
+      "version": "0.61.1 (e7c7cba8)",
+      "with_recording_mbid": 0
+    },
+    "0.61.1 (v0.61.1)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.5,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1,
+      "total_listens": 2,
+      "version": "0.61.1 (v0.61.1)",
+      "with_recording_mbid": 1
+    },
+    "0.61.2 (aa84e645)": {
+      "absent_recording_mbid": 28,
+      "affected_accounts": 15,
+      "client_type": "regular",
+      "coverage": 0.44,
+      "distinct_accounts": 24,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 28,
+      "total_listens": 50,
+      "version": "0.61.2 (aa84e645)",
+      "with_recording_mbid": 22
+    },
+    "0.62.0 (1b46b977)": {
+      "absent_recording_mbid": 8,
+      "affected_accounts": 5,
+      "client_type": "regular",
+      "coverage": 0.7037037037037037,
+      "distinct_accounts": 12,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 8,
+      "total_listens": 27,
+      "version": "0.62.0 (1b46b977)",
+      "with_recording_mbid": 19
+    },
+    "0.63.2 (be10f89c)": {
+      "absent_recording_mbid": 73,
+      "affected_accounts": 35,
+      "client_type": "regular",
+      "coverage": 0.416,
+      "distinct_accounts": 56,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 73,
+      "total_listens": 125,
+      "version": "0.63.2 (be10f89c)",
+      "with_recording_mbid": 52
+    },
+    "0.63.2 (v0.63.2)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 3,
+      "version": "0.63.2 (v0.63.2)",
+      "with_recording_mbid": 3
+    },
+    "0.63.2-SNAPSHOT (b0e1943d)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 4,
+      "version": "0.63.2-SNAPSHOT (b0e1943d)",
+      "with_recording_mbid": 4
+    },
+    "0.63.2-SNAPSHOT (pr-5965/12e610c0)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 1,
+      "version": "0.63.2-SNAPSHOT (pr-5965/12e610c0)",
+      "with_recording_mbid": 1
+    },
+    "0.64.0 (1072e9f7)": {
+      "absent_recording_mbid": 5,
+      "affected_accounts": 4,
+      "client_type": "regular",
+      "coverage": 0.84375,
+      "distinct_accounts": 12,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 5,
+      "total_listens": 32,
+      "version": "0.64.0 (1072e9f7)",
+      "with_recording_mbid": 27
+    },
+    "0.64.0 (1072e9f7eb27faef740df5f0bd7fb18898aa650e)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 2,
+      "version": "0.64.0 (1072e9f7eb27faef740df5f0bd7fb18898aa650e)",
+      "with_recording_mbid": 2
+    },
+    "0.64.0 (source_archive)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1,
+      "total_listens": 1,
+      "version": "0.64.0 (source_archive)",
+      "with_recording_mbid": 0
+    },
+    "0.64.1 (285dc4f3)": {
+      "absent_recording_mbid": 7,
+      "affected_accounts": 3,
+      "client_type": "regular",
+      "coverage": 0.5625,
+      "distinct_accounts": 7,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 7,
+      "total_listens": 16,
+      "version": "0.64.1 (285dc4f3)",
+      "with_recording_mbid": 9
+    },
+    "0.64.2 (0.64.2-r1)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 4,
+      "version": "0.64.2 (0.64.2-r1)",
+      "with_recording_mbid": 4
+    },
+    "0.64.2 (10114574)": {
+      "absent_recording_mbid": 290,
+      "affected_accounts": 125,
+      "client_type": "regular",
+      "coverage": 0.48853615520282184,
+      "distinct_accounts": 248,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 290,
+      "total_listens": 567,
+      "version": "0.64.2 (10114574)",
+      "with_recording_mbid": 277
+    },
+    "0.64.2 (101145742f4762164202cb4858c9126258bdc463)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.8,
+      "distinct_accounts": 3,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1,
+      "total_listens": 5,
+      "version": "0.64.2 (101145742f4762164202cb4858c9126258bdc463)",
+      "with_recording_mbid": 4
+    },
+    "0.64.2 (v0.64.2)": {
+      "absent_recording_mbid": 12,
+      "affected_accounts": 6,
+      "client_type": "regular",
+      "coverage": 0.6363636363636364,
+      "distinct_accounts": 15,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 12,
+      "total_listens": 33,
+      "version": "0.64.2 (v0.64.2)",
+      "with_recording_mbid": 21
+    },
+    "0.64.2-1.fc45 (0.64.2-1.fc45)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 5,
+      "version": "0.64.2-1.fc45 (0.64.2-1.fc45)",
+      "with_recording_mbid": 5
+    },
+    "0.64.2-SNAPSHOT (1011457)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 2,
+      "version": "0.64.2-SNAPSHOT (1011457)",
+      "with_recording_mbid": 2
+    },
+    "0.64.2-SNAPSHOT (df77c462)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 2,
+      "version": "0.64.2-SNAPSHOT (df77c462)",
+      "with_recording_mbid": 2
+    },
+    "0.64.2-SNAPSHOT (source_archive)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1,
+      "total_listens": 1,
+      "version": "0.64.2-SNAPSHOT (source_archive)",
+      "with_recording_mbid": 0
+    },
+    "0.65.0 (b2debbb3)": {
+      "absent_recording_mbid": 147,
+      "affected_accounts": 75,
+      "client_type": "regular",
+      "coverage": 0.6352357320099256,
+      "distinct_accounts": 188,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 147,
+      "total_listens": 403,
+      "version": "0.65.0 (b2debbb3)",
+      "with_recording_mbid": 256
+    },
+    "0.65.0 (b2debbb31c4c75cfede0c9f757c1abd03de476d4)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 2,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 4,
+      "version": "0.65.0 (b2debbb31c4c75cfede0c9f757c1abd03de476d4)",
+      "with_recording_mbid": 4
+    },
+    "0.65.0 (source_archive)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1,
+      "total_listens": 1,
+      "version": "0.65.0 (source_archive)",
+      "with_recording_mbid": 0
+    },
+    "0.65.0-SNAPSHOT (204d7e00)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-02",
+      "missing_recording_mbid": 1,
+      "total_listens": 1,
+      "version": "0.65.0-SNAPSHOT (204d7e00)",
+      "with_recording_mbid": 0
+    },
+    "0.65.0-SNAPSHOT (65f14db0a)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 1,
+      "version": "0.65.0-SNAPSHOT (65f14db0a)",
+      "with_recording_mbid": 1
+    },
+    "0.65.0-SNAPSHOT (789ba76e)": {
+      "absent_recording_mbid": 1,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 1,
+      "total_listens": 1,
+      "version": "0.65.0-SNAPSHOT (789ba76e)",
+      "with_recording_mbid": 0
+    },
+    "0.65.0-SNAPSHOT (a0b75925)": {
+      "absent_recording_mbid": 3,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 3,
+      "total_listens": 3,
+      "version": "0.65.0-SNAPSHOT (a0b75925)",
+      "with_recording_mbid": 0
+    },
+    "0.65.0-SNAPSHOT (b2debbb)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 4,
+      "version": "0.65.0-SNAPSHOT (b2debbb)",
+      "with_recording_mbid": 4
+    },
+    "0.65.0-SNAPSHOT (edfd12b5)": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 2,
+      "version": "0.65.0-SNAPSHOT (edfd12b5)",
+      "with_recording_mbid": 2
+    },
+    "dev": {
+      "absent_recording_mbid": 0,
+      "affected_accounts": 0,
+      "client_type": "regular",
+      "coverage": 1.0,
+      "distinct_accounts": 2,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 0,
+      "total_listens": 3,
+      "version": "dev",
+      "with_recording_mbid": 3
+    },
+    "library-recommendations-SNAPSHOT (source_archive)": {
+      "absent_recording_mbid": 3,
+      "affected_accounts": 1,
+      "client_type": "regular",
+      "coverage": 0.0,
+      "distinct_accounts": 1,
+      "first_play_date": "2026-12-03",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 3,
+      "total_listens": 3,
+      "version": "library-recommendations-SNAPSHOT (source_archive)",
+      "with_recording_mbid": 0
+    }
+  },
+  "weeks": {
+    "2026-11-30": {
+      "absent_recording_mbid": 620,
+      "affected_accounts": 294,
+      "client_type": "regular",
+      "coverage": 0.5516992046276211,
+      "distinct_accounts": 618,
+      "first_play_date": "2026-12-02",
+      "invalid_recording_mbid": 0,
+      "last_play_date": "2026-12-03",
+      "missing_recording_mbid": 620,
+      "total_listens": 1383,
+      "week": "2026-11-30",
+      "with_recording_mbid": 763
+    }
+  }
+}

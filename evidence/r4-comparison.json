@@ -1,0 +1,1095 @@
+{
+  "all_pass": true,
+  "comparison_count": 53,
+  "results": [
+    {
+      "app_result": {
+        "eligible_clients": 5,
+        "observed_listens": 4576,
+        "unusable_submitted_mbids": 3810
+      },
+      "difference": null,
+      "explanation": "same original-record slice, date range, importer exclusion, and account minimum",
+      "independent_result": {
+        "eligible_clients": 5,
+        "observed_listens": 4576,
+        "unusable_submitted_mbids": 3810
+      },
+      "main_result": "opening eligible-client metrics",
+      "status": "PASS"
+    },
+    {
+      "app_result": 1618,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 1618,
+      "main_result": "shortlist listenbrainz total_listens",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0,
+      "main_result": "shortlist listenbrainz with_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 1618,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 1618,
+      "main_result": "shortlist listenbrainz missing_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0,
+      "main_result": "shortlist listenbrainz invalid_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 182,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 182,
+      "main_result": "shortlist listenbrainz distinct_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 182,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 182,
+      "main_result": "shortlist listenbrainz affected_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0.0,
+      "main_result": "shortlist listenbrainz coverage",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.951805157883232,
+      "difference": 0.0,
+      "explanation": "independent log-score calculation matches the displayed score",
+      "independent_result": 0.951805157883232,
+      "main_result": "shortlist listenbrainz score at reach weight 0.5",
+      "status": "PASS"
+    },
+    {
+      "app_result": "unknown",
+      "difference": null,
+      "explanation": "same explicit regular-client list; other labels remain unknown",
+      "independent_result": "unknown",
+      "main_result": "shortlist listenbrainz classification",
+      "status": "PASS"
+    },
+    {
+      "app_result": 480,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 480,
+      "main_result": "shortlist listenbrainz android total_listens",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0,
+      "main_result": "shortlist listenbrainz android with_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 480,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 480,
+      "main_result": "shortlist listenbrainz android missing_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0,
+      "main_result": "shortlist listenbrainz android invalid_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 206,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 206,
+      "main_result": "shortlist listenbrainz android distinct_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 206,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 206,
+      "main_result": "shortlist listenbrainz android affected_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0.0,
+      "main_result": "shortlist listenbrainz android coverage",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.8803704557438548,
+      "difference": 0.0,
+      "explanation": "independent log-score calculation matches the displayed score",
+      "independent_result": 0.8803704557438548,
+      "main_result": "shortlist listenbrainz android score at reach weight 0.5",
+      "status": "PASS"
+    },
+    {
+      "app_result": "regular",
+      "difference": null,
+      "explanation": "same explicit regular-client list; other labels remain unknown",
+      "independent_result": "regular",
+      "main_result": "shortlist listenbrainz android classification",
+      "status": "PASS"
+    },
+    {
+      "app_result": 1383,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 1383,
+      "main_result": "shortlist navidrome total_listens",
+      "status": "PASS"
+    },
+    {
+      "app_result": 763,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 763,
+      "main_result": "shortlist navidrome with_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 620,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 620,
+      "main_result": "shortlist navidrome missing_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0,
+      "main_result": "shortlist navidrome invalid_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 618,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 618,
+      "main_result": "shortlist navidrome distinct_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 294,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 294,
+      "main_result": "shortlist navidrome affected_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.5516992046276211,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0.5516992046276211,
+      "main_result": "shortlist navidrome coverage",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.9283796498759503,
+      "difference": 0.0,
+      "explanation": "independent log-score calculation matches the displayed score",
+      "independent_result": 0.9283796498759503,
+      "main_result": "shortlist navidrome score at reach weight 0.5",
+      "status": "PASS"
+    },
+    {
+      "app_result": "regular",
+      "difference": null,
+      "explanation": "same explicit regular-client list; other labels remain unknown",
+      "independent_result": "regular",
+      "main_result": "shortlist navidrome classification",
+      "status": "PASS"
+    },
+    {
+      "app_result": 757,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 757,
+      "main_result": "shortlist pano scrobbler total_listens",
+      "status": "PASS"
+    },
+    {
+      "app_result": 3,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 3,
+      "main_result": "shortlist pano scrobbler with_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 754,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 754,
+      "main_result": "shortlist pano scrobbler missing_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0,
+      "main_result": "shortlist pano scrobbler invalid_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 319,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 319,
+      "main_result": "shortlist pano scrobbler distinct_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 318,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 318,
+      "main_result": "shortlist pano scrobbler affected_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.003963011889035667,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0.003963011889035667,
+      "main_result": "shortlist pano scrobbler coverage",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.948383544062234,
+      "difference": 0.0,
+      "explanation": "independent log-score calculation matches the displayed score",
+      "independent_result": 0.948383544062234,
+      "main_result": "shortlist pano scrobbler score at reach weight 0.5",
+      "status": "PASS"
+    },
+    {
+      "app_result": "regular",
+      "difference": null,
+      "explanation": "same explicit regular-client list; other labels remain unknown",
+      "independent_result": "regular",
+      "main_result": "shortlist pano scrobbler classification",
+      "status": "PASS"
+    },
+    {
+      "app_result": 338,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 338,
+      "main_result": "shortlist web scrobbler total_listens",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0,
+      "main_result": "shortlist web scrobbler with_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 338,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 338,
+      "main_result": "shortlist web scrobbler missing_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0,
+      "main_result": "shortlist web scrobbler invalid_recording_mbid",
+      "status": "PASS"
+    },
+    {
+      "app_result": 107,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 107,
+      "main_result": "shortlist web scrobbler distinct_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 107,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 107,
+      "main_result": "shortlist web scrobbler affected_accounts",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.0,
+      "difference": 0.0,
+      "explanation": "same filters and 100,000 original records",
+      "independent_result": 0.0,
+      "main_result": "shortlist web scrobbler coverage",
+      "status": "PASS"
+    },
+    {
+      "app_result": 0.8002736328763598,
+      "difference": 0.0,
+      "explanation": "independent log-score calculation matches the displayed score",
+      "independent_result": 0.8002736328763598,
+      "main_result": "shortlist web scrobbler score at reach weight 0.5",
+      "status": "PASS"
+    },
+    {
+      "app_result": "regular",
+      "difference": null,
+      "explanation": "same explicit regular-client list; other labels remain unknown",
+      "independent_result": "regular",
+      "main_result": "shortlist web scrobbler classification",
+      "status": "PASS"
+    },
+    {
+      "app_result": {
+        "listenbrainz": 1,
+        "listenbrainz android": 4,
+        "navidrome": 3,
+        "pano scrobbler": 2,
+        "web scrobbler": 5
+      },
+      "difference": null,
+      "explanation": "independent log score and app rank order match",
+      "independent_result": {
+        "listenbrainz": 1,
+        "listenbrainz android": 4,
+        "navidrome": 3,
+        "pano scrobbler": 2,
+        "web scrobbler": 5
+      },
+      "main_result": "ranking at reach weight 0.0",
+      "status": "PASS"
+    },
+    {
+      "app_result": {
+        "listenbrainz": 1,
+        "listenbrainz android": 4,
+        "navidrome": 3,
+        "pano scrobbler": 2,
+        "web scrobbler": 5
+      },
+      "difference": null,
+      "explanation": "independent log score and app rank order match",
+      "independent_result": {
+        "listenbrainz": 1,
+        "listenbrainz android": 4,
+        "navidrome": 3,
+        "pano scrobbler": 2,
+        "web scrobbler": 5
+      },
+      "main_result": "ranking at reach weight 0.5",
+      "status": "PASS"
+    },
+    {
+      "app_result": {
+        "listenbrainz": 4,
+        "listenbrainz android": 3,
+        "navidrome": 2,
+        "pano scrobbler": 1,
+        "web scrobbler": 5
+      },
+      "difference": null,
+      "explanation": "independent log score and app rank order match",
+      "independent_result": {
+        "listenbrainz": 4,
+        "listenbrainz android": 3,
+        "navidrome": 2,
+        "pano scrobbler": 1,
+        "web scrobbler": 5
+      },
+      "main_result": "ranking at reach weight 1.0",
+      "status": "PASS"
+    },
+    {
+      "app_result": {
+        "multiple": 184,
+        "one": 110,
+        "zero": 324
+      },
+      "difference": null,
+      "explanation": "same account grouping and selected client",
+      "independent_result": {
+        "multiple": 184,
+        "one": 110,
+        "zero": 324
+      },
+      "main_result": "navidrome account distribution",
+      "status": "PASS"
+    },
+    {
+      "app_result": {
+        "0.54.5 (287079a9)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.54.5-SNAPSHOT (74348a34)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 4,
+          "total_listens": 4,
+          "with_recording_mbid": 0
+        },
+        "0.55.1 (beb768cd)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 1,
+          "total_listens": 2,
+          "with_recording_mbid": 1
+        },
+        "0.55.2 (a057a680)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.57.0 (4909232e)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 2,
+          "total_listens": 2,
+          "with_recording_mbid": 0
+        },
+        "0.58.0 (9dbe0c18)": {
+          "coverage": 0.6666666666666666,
+          "missing_recording_mbid": 3,
+          "total_listens": 9,
+          "with_recording_mbid": 6
+        },
+        "0.58.0 (source_archive)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.59.0 (cc3cca60)": {
+          "coverage": 0.6428571428571429,
+          "missing_recording_mbid": 5,
+          "total_listens": 14,
+          "with_recording_mbid": 9
+        },
+        "0.60.0 (0c8f2a55)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 5,
+          "total_listens": 5,
+          "with_recording_mbid": 0
+        },
+        "0.60.3 (0.60.3-r1)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 2,
+          "total_listens": 2,
+          "with_recording_mbid": 0
+        },
+        "0.60.3 (34c6f12a)": {
+          "coverage": 0.4117647058823529,
+          "missing_recording_mbid": 10,
+          "total_listens": 17,
+          "with_recording_mbid": 7
+        },
+        "0.60.3-SNAPSHOT (pr-5095/0cdbb2ea)": {
+          "coverage": 0.6363636363636364,
+          "missing_recording_mbid": 4,
+          "total_listens": 11,
+          "with_recording_mbid": 7
+        },
+        "0.61.0 (c5bb920b)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.61.1 (e7c7cba8)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.61.1 (v0.61.1)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 1,
+          "total_listens": 2,
+          "with_recording_mbid": 1
+        },
+        "0.61.2 (aa84e645)": {
+          "coverage": 0.44,
+          "missing_recording_mbid": 28,
+          "total_listens": 50,
+          "with_recording_mbid": 22
+        },
+        "0.62.0 (1b46b977)": {
+          "coverage": 0.7037037037037037,
+          "missing_recording_mbid": 8,
+          "total_listens": 27,
+          "with_recording_mbid": 19
+        },
+        "0.63.2 (be10f89c)": {
+          "coverage": 0.416,
+          "missing_recording_mbid": 73,
+          "total_listens": 125,
+          "with_recording_mbid": 52
+        },
+        "0.63.2 (v0.63.2)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 3,
+          "with_recording_mbid": 3
+        },
+        "0.63.2-SNAPSHOT (b0e1943d)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 4,
+          "with_recording_mbid": 4
+        },
+        "0.63.2-SNAPSHOT (pr-5965/12e610c0)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 1,
+          "with_recording_mbid": 1
+        },
+        "0.64.0 (1072e9f7)": {
+          "coverage": 0.84375,
+          "missing_recording_mbid": 5,
+          "total_listens": 32,
+          "with_recording_mbid": 27
+        },
+        "0.64.0 (1072e9f7eb27faef740df5f0bd7fb18898aa650e)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.64.0 (source_archive)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.64.1 (285dc4f3)": {
+          "coverage": 0.5625,
+          "missing_recording_mbid": 7,
+          "total_listens": 16,
+          "with_recording_mbid": 9
+        },
+        "0.64.2 (0.64.2-r1)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 4,
+          "with_recording_mbid": 4
+        },
+        "0.64.2 (10114574)": {
+          "coverage": 0.48853615520282184,
+          "missing_recording_mbid": 290,
+          "total_listens": 567,
+          "with_recording_mbid": 277
+        },
+        "0.64.2 (101145742f4762164202cb4858c9126258bdc463)": {
+          "coverage": 0.8,
+          "missing_recording_mbid": 1,
+          "total_listens": 5,
+          "with_recording_mbid": 4
+        },
+        "0.64.2 (v0.64.2)": {
+          "coverage": 0.6363636363636364,
+          "missing_recording_mbid": 12,
+          "total_listens": 33,
+          "with_recording_mbid": 21
+        },
+        "0.64.2-1.fc45 (0.64.2-1.fc45)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 5,
+          "with_recording_mbid": 5
+        },
+        "0.64.2-SNAPSHOT (1011457)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.64.2-SNAPSHOT (df77c462)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.64.2-SNAPSHOT (source_archive)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.65.0 (b2debbb3)": {
+          "coverage": 0.6352357320099256,
+          "missing_recording_mbid": 147,
+          "total_listens": 403,
+          "with_recording_mbid": 256
+        },
+        "0.65.0 (b2debbb31c4c75cfede0c9f757c1abd03de476d4)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 4,
+          "with_recording_mbid": 4
+        },
+        "0.65.0 (source_archive)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.65.0-SNAPSHOT (204d7e00)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.65.0-SNAPSHOT (65f14db0a)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 1,
+          "with_recording_mbid": 1
+        },
+        "0.65.0-SNAPSHOT (789ba76e)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.65.0-SNAPSHOT (a0b75925)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 3,
+          "total_listens": 3,
+          "with_recording_mbid": 0
+        },
+        "0.65.0-SNAPSHOT (b2debbb)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 4,
+          "with_recording_mbid": 4
+        },
+        "0.65.0-SNAPSHOT (edfd12b5)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "dev": {
+          "coverage": NaN,
+          "missing_recording_mbid": 0,
+          "total_listens": 3,
+          "with_recording_mbid": 3
+        },
+        "library-recommendations-SNAPSHOT (source_archive)": {
+          "coverage": NaN,
+          "missing_recording_mbid": 3,
+          "total_listens": 3,
+          "with_recording_mbid": 0
+        }
+      },
+      "difference": null,
+      "explanation": "raw coverage is compared to displayed coverage where listens >= 5; app hides smaller rates by documented rule",
+      "independent_result": {
+        "0.54.5 (287079a9)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.54.5-SNAPSHOT (74348a34)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 4,
+          "total_listens": 4,
+          "with_recording_mbid": 0
+        },
+        "0.55.1 (beb768cd)": {
+          "coverage": 0.5,
+          "missing_recording_mbid": 1,
+          "total_listens": 2,
+          "with_recording_mbid": 1
+        },
+        "0.55.2 (a057a680)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.57.0 (4909232e)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 2,
+          "total_listens": 2,
+          "with_recording_mbid": 0
+        },
+        "0.58.0 (9dbe0c18)": {
+          "coverage": 0.6666666666666666,
+          "missing_recording_mbid": 3,
+          "total_listens": 9,
+          "with_recording_mbid": 6
+        },
+        "0.58.0 (source_archive)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.59.0 (cc3cca60)": {
+          "coverage": 0.6428571428571429,
+          "missing_recording_mbid": 5,
+          "total_listens": 14,
+          "with_recording_mbid": 9
+        },
+        "0.60.0 (0c8f2a55)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 5,
+          "total_listens": 5,
+          "with_recording_mbid": 0
+        },
+        "0.60.3 (0.60.3-r1)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 2,
+          "total_listens": 2,
+          "with_recording_mbid": 0
+        },
+        "0.60.3 (34c6f12a)": {
+          "coverage": 0.4117647058823529,
+          "missing_recording_mbid": 10,
+          "total_listens": 17,
+          "with_recording_mbid": 7
+        },
+        "0.60.3-SNAPSHOT (pr-5095/0cdbb2ea)": {
+          "coverage": 0.6363636363636364,
+          "missing_recording_mbid": 4,
+          "total_listens": 11,
+          "with_recording_mbid": 7
+        },
+        "0.61.0 (c5bb920b)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.61.1 (e7c7cba8)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.61.1 (v0.61.1)": {
+          "coverage": 0.5,
+          "missing_recording_mbid": 1,
+          "total_listens": 2,
+          "with_recording_mbid": 1
+        },
+        "0.61.2 (aa84e645)": {
+          "coverage": 0.44,
+          "missing_recording_mbid": 28,
+          "total_listens": 50,
+          "with_recording_mbid": 22
+        },
+        "0.62.0 (1b46b977)": {
+          "coverage": 0.7037037037037037,
+          "missing_recording_mbid": 8,
+          "total_listens": 27,
+          "with_recording_mbid": 19
+        },
+        "0.63.2 (be10f89c)": {
+          "coverage": 0.416,
+          "missing_recording_mbid": 73,
+          "total_listens": 125,
+          "with_recording_mbid": 52
+        },
+        "0.63.2 (v0.63.2)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 3,
+          "with_recording_mbid": 3
+        },
+        "0.63.2-SNAPSHOT (b0e1943d)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 4,
+          "with_recording_mbid": 4
+        },
+        "0.63.2-SNAPSHOT (pr-5965/12e610c0)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 1,
+          "with_recording_mbid": 1
+        },
+        "0.64.0 (1072e9f7)": {
+          "coverage": 0.84375,
+          "missing_recording_mbid": 5,
+          "total_listens": 32,
+          "with_recording_mbid": 27
+        },
+        "0.64.0 (1072e9f7eb27faef740df5f0bd7fb18898aa650e)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.64.0 (source_archive)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.64.1 (285dc4f3)": {
+          "coverage": 0.5625,
+          "missing_recording_mbid": 7,
+          "total_listens": 16,
+          "with_recording_mbid": 9
+        },
+        "0.64.2 (0.64.2-r1)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 4,
+          "with_recording_mbid": 4
+        },
+        "0.64.2 (10114574)": {
+          "coverage": 0.48853615520282184,
+          "missing_recording_mbid": 290,
+          "total_listens": 567,
+          "with_recording_mbid": 277
+        },
+        "0.64.2 (101145742f4762164202cb4858c9126258bdc463)": {
+          "coverage": 0.8,
+          "missing_recording_mbid": 1,
+          "total_listens": 5,
+          "with_recording_mbid": 4
+        },
+        "0.64.2 (v0.64.2)": {
+          "coverage": 0.6363636363636364,
+          "missing_recording_mbid": 12,
+          "total_listens": 33,
+          "with_recording_mbid": 21
+        },
+        "0.64.2-1.fc45 (0.64.2-1.fc45)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 5,
+          "with_recording_mbid": 5
+        },
+        "0.64.2-SNAPSHOT (1011457)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.64.2-SNAPSHOT (df77c462)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "0.64.2-SNAPSHOT (source_archive)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.65.0 (b2debbb3)": {
+          "coverage": 0.6352357320099256,
+          "missing_recording_mbid": 147,
+          "total_listens": 403,
+          "with_recording_mbid": 256
+        },
+        "0.65.0 (b2debbb31c4c75cfede0c9f757c1abd03de476d4)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 4,
+          "with_recording_mbid": 4
+        },
+        "0.65.0 (source_archive)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.65.0-SNAPSHOT (204d7e00)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.65.0-SNAPSHOT (65f14db0a)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 1,
+          "with_recording_mbid": 1
+        },
+        "0.65.0-SNAPSHOT (789ba76e)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 1,
+          "total_listens": 1,
+          "with_recording_mbid": 0
+        },
+        "0.65.0-SNAPSHOT (a0b75925)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 3,
+          "total_listens": 3,
+          "with_recording_mbid": 0
+        },
+        "0.65.0-SNAPSHOT (b2debbb)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 4,
+          "with_recording_mbid": 4
+        },
+        "0.65.0-SNAPSHOT (edfd12b5)": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 2,
+          "with_recording_mbid": 2
+        },
+        "dev": {
+          "coverage": 1.0,
+          "missing_recording_mbid": 0,
+          "total_listens": 3,
+          "with_recording_mbid": 3
+        },
+        "library-recommendations-SNAPSHOT (source_archive)": {
+          "coverage": 0.0,
+          "missing_recording_mbid": 3,
+          "total_listens": 3,
+          "with_recording_mbid": 0
+        }
+      },
+      "main_result": "navidrome version counts and coverage inputs",
+      "status": "PASS"
+    },
+    {
+      "app_result": {
+        "absent_recording_mbid": 620.0,
+        "affected_accounts": 294.0,
+        "client": "navidrome",
+        "client_type": "regular",
+        "coverage": 0.5516992046276211,
+        "coverage_note": "",
+        "distinct_accounts": 618.0,
+        "first_play_date": "2026-12-02",
+        "invalid_recording_mbid": 0.0,
+        "last_play_date": "2026-12-03",
+        "missing_recording_mbid": 620.0,
+        "partial_week": true,
+        "total_listens": 1383.0,
+        "unknown_account_listens": 0.0,
+        "unknown_version_listens": 0.0,
+        "week_start": "2026-11-30",
+        "with_recording_mbid": 763.0
+      },
+      "difference": null,
+      "explanation": "same inclusive playback slice; the app labels the edge week partial",
+      "independent_result": {
+        "absent_recording_mbid": 620,
+        "affected_accounts": 294,
+        "client_type": "regular",
+        "coverage": 0.5516992046276211,
+        "distinct_accounts": 618,
+        "first_play_date": "2026-12-02",
+        "invalid_recording_mbid": 0,
+        "last_play_date": "2026-12-03",
+        "missing_recording_mbid": 620,
+        "total_listens": 1383,
+        "week": "2026-11-30",
+        "with_recording_mbid": 763
+      },
+      "main_result": "navidrome weekly total and coverage inputs",
+      "status": "PASS"
+    },
+    {
+      "app_result": {
+        "navidrome": {
+          "achieved_coverage": 0.749819233550253,
+          "additional_tagged_listens": 274,
+          "client": "navidrome",
+          "coverage": 0.5516992046276211,
+          "minimum_additions_to_target": 275,
+          "target_coverage": 0.75,
+          "total_listens": 1383
+        },
+        "pano scrobbler": {
+          "achieved_coverage": 0.750330250990753,
+          "additional_tagged_listens": 565,
+          "client": "pano scrobbler",
+          "coverage": 0.003963011889035667,
+          "minimum_additions_to_target": 565,
+          "target_coverage": 0.75,
+          "total_listens": 757
+        }
+      },
+      "difference": null,
+      "explanation": "same selected clients, target, and exact decimal/half-even formulas",
+      "independent_result": {
+        "navidrome": {
+          "achieved_coverage": 0.749819233550253,
+          "additional_tagged_listens": 274,
+          "coverage": 0.5516992046276211,
+          "minimum_additions_to_target": 275,
+          "target_coverage": 0.75,
+          "total_listens": 1383,
+          "with_recording_mbid": 763
+        },
+        "pano scrobbler": {
+          "achieved_coverage": 0.750330250990753,
+          "additional_tagged_listens": 565,
+          "coverage": 0.003963011889035667,
+          "minimum_additions_to_target": 565,
+          "target_coverage": 0.75,
+          "total_listens": 757,
+          "with_recording_mbid": 3
+        }
+      },
+      "main_result": "75% scenario additions and achieved coverage",
+      "status": "PASS"
+    }
+  ],
+  "selection": {
+    "exclude_importers": true,
+    "minimum_accounts": 100,
+    "playback_end": "2026-12-03",
+    "playback_start": "2012-12-21",
+    "reach_weight": 0.5
+  },
+  "source_scope": {
+    "archive": "listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst",
+    "publisher_url": "https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2828-20261204-000003-incremental/listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst",
+    "records_read": 100000,
+    "scope": "first N records in publisher listens/0.listens",
+    "sha256": "8ef9e7880905c1cd2c3b8e45b67d02f18ef1c61f88850af238af28d90ad651b9"
+  }
+}

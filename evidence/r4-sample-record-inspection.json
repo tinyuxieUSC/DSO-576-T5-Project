@@ -1,0 +1,25 @@
+{
+  "source": {
+    "file": "outreach-app/demo-input/listens_20260904.csv",
+    "sha256": "ac66335410c79c991c3b9609bbe0829789399be056652626119a5497bc84f0ee",
+    "selection": "first three rows encountered for each named opening-shortlist client",
+    "privacy": "account identifiers and user names omitted; account_key_present is retained only as a boolean"
+  },
+  "records": {
+    "listenbrainz": [
+      {"playback_date": "2026-09-03", "client": "listenbrainz", "version": "NOT_REPORTED", "recording_mbid_status": "missing", "account_key_present": true},
+      {"playback_date": "2026-09-03", "client": "listenbrainz", "version": "NOT_REPORTED", "recording_mbid_status": "missing", "account_key_present": true},
+      {"playback_date": "2026-09-03", "client": "listenbrainz", "version": "NOT_REPORTED", "recording_mbid_status": "missing", "account_key_present": true}
+    ],
+    "pano scrobbler": [
+      {"playback_date": "2026-09-03", "client": "pano scrobbler", "version": "4.42", "recording_mbid_status": "missing", "account_key_present": true},
+      {"playback_date": "2026-09-03", "client": "pano scrobbler", "version": "4.42", "recording_mbid_status": "missing", "account_key_present": true},
+      {"playback_date": "2026-09-03", "client": "pano scrobbler", "version": "4.38", "recording_mbid_status": "missing", "account_key_present": true}
+    ],
+    "navidrome": [
+      {"playback_date": "2026-09-03", "client": "navidrome", "version": "0.62.0 (1b46b977)", "recording_mbid_status": "valid", "account_key_present": true},
+      {"playback_date": "2026-09-03", "client": "navidrome", "version": "0.63.2 (be10f89c)", "recording_mbid_status": "valid", "account_key_present": true},
+      {"playback_date": "2026-09-03", "client": "navidrome", "version": "0.63.2 (be10f89c)", "recording_mbid_status": "valid", "account_key_present": true}
+    ]
+  }
+}

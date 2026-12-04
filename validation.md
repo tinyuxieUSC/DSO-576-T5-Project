@@ -158,6 +158,112 @@ Portable-data parity was also checked against the original course sample: every 
 
 The original live table displayed a 75% target as 70% because percentage precision was too coarse; the table formatting was corrected. Nora's historical screenshot shows Navidrome coverage as 52.7%, while exact counts give 469/889 = 52.7559%; the current table uses finer precision. These are display precision issues, not unexplained differences in event totals. Full-data figures and historical timing claims from earlier build reports are not presented as newly measured public-app results.
 
+### R4: original-publisher independent verification
+
+The original publisher source was the MetaBrainz ListenBrainz incremental archive
+`listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst`, downloaded on
+2026-12-04. The publisher URL was
+`https://data.metabrainz.org/pub/musicbrainz/listenbrainz/incremental/listenbrainz-dump-2828-20261204-000003-incremental/listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst`.
+The downloaded archive is 938,843,768 bytes and has SHA-256
+`8ef9e7880905c1cd2c3b8e45b67d02f18ef1c61f88850af238af28d90ad651b9`, matching the
+publisher checksum. Its compressed archive was not unpacked; the raw
+`listens/0.listens` member is streamed directly. Because the full member is about
+9.56 GB, the permitted verification subset is the first 100,000 records from that
+original member. The independent input was the exact copied slice, not the bundled
+course sample or an unverified processed file; the app-side capture then prepared
+that slice through the normal app flow. The raw archive and slice remain outside
+the team repository.
+
+The independent calculation is in `scripts/verify_r4_original.py`. It parses the
+nested publisher records, applies its own client normalization, importer exclusion,
+UUID check, account sets, log-score ranking, calendar-week grouping, and exact
+scenario arithmetic. It does not import `outreach` or any application calculation
+function. The app capture is deliberately separate in
+`scripts/capture_r4_app_results.py`; `scripts/compare_r4_results.py` compares the
+two outputs. Reproduce the audit from the team repository with:
+
+```text
+uv run --with zstandard python scripts/verify_r4_original.py --archive /path/to/listenbrainz-listens-dump-2828-20261204-000003-incremental.tar.zst --limit 100000 --write-slice /path/to/r4-slice/0.listens --output evidence/r4-original-audit.json
+uv run python scripts/capture_r4_app_results.py --config /path/to/r4-slice-config.toml --client navidrome --compare navidrome "pano scrobbler" --output evidence/r4-app-slice-results.json
+uv run python scripts/compare_r4_results.py --independent evidence/r4-original-audit.json --app evidence/r4-app-slice-results.json --output evidence/r4-comparison.json
+```
+
+The first command requires the `zstandard` package; the second command runs the
+actual Streamlit app through `AppTest`, and the third command writes the complete
+comparison output. The JSON files in `evidence/` contain the actual script outputs
+and the source hash. All 53 comparison rows passed:
+
+| Main result | Selection and scope | Independent result | App result | Difference | Status and explanation |
+|---|---|---|---|---:|---|
+| Opening eligible-client metrics | 100,000 original records; UTC 2012-12-21 through 2026-12-03; importers excluded; minimum 100 accounts | 5 clients; 4,576 listens; 3,810 unusable IDs | 5 clients; 4,576 listens; 3,810 unusable IDs | 0 | PASS; direct counts match |
+| Opening shortlist counts | Same filters, all five eligible clients | ListenBrainz 1,618/182/182/1,618; Pano 757/319/318/754; Navidrome 1,383/618/294/620; Android 480/206/206/480; Web Scrobbler 338/107/107/338 (total/distinct/affected/unusable) | ListenBrainz 1,618/182/182/1,618; Pano 757/319/318/754; Navidrome 1,383/618/294/620; Android 480/206/206/480; Web Scrobbler 338/107/107/338 | 0 | PASS; every count matches |
+| Opening shortlist scores | Same filters, reach weight 50% | ListenBrainz 0.951805; Pano 0.948384; Navidrome 0.928380; Android 0.880370; Web Scrobbler 0.800273 | ListenBrainz 0.951805; Pano 0.948384; Navidrome 0.928380; Android 0.880370; Web Scrobbler 0.800273 | 0 | PASS; displayed scores match independent log-score calculations |
+| Opening rank and classification | Reach weights 0%, 50%, and 100% | 0%: ListenBrainz, Pano, Navidrome, Android, Web; 50%: same; 100%: Pano, Navidrome, Android, ListenBrainz, Web; regular list matches for four clients and ListenBrainz unknown | Same ranks and classifications | n/a | PASS; independently calculated order and explicit labels match |
+| Client detail and account distribution | Navidrome, same dates and minimum | 763 valid of 1,383; 618 distinct; 294 affected; accounts 324 zero, 110 one, 184 multiple | 763 valid of 1,383; 618 distinct; 294 affected; accounts 324 zero, 110 one, 184 multiple | 0 | PASS; selected-client counts and groups match |
+| Version gaps and coverage | Navidrome, all reported versions in the slice | 44 version groups with matching total, valid, missing, distinct, affected, and coverage inputs | Same 44 groups and values; coverage hidden where listens < 5 | 0 | PASS; every version comparison matches the under-five display rule |
+| Weekly result | Navidrome, week beginning 2026-11-30 | 1,383 total; 763 valid; 620 missing; 618 distinct; 294 affected; 55.1699% coverage | 1,383 total; 763 valid; 620 missing; 618 distinct; 294 affected; 55.1699% coverage; marked partial | 0 | PASS; the edge week is correctly identified as partial |
+| 75% scenario | Navidrome and Pano; same target and exact arithmetic | Navidrome: 274 approximate / 275 minimum / 74.9819% achieved; Pano: 565 / 565 / 75.0330% | Navidrome: 274 / 275 / 74.9819%; Pano: 565 / 565 / 75.0330% | 0 | PASS; independent decimal and ties-to-even calculations match |
+
+The five opening clients were also inspected using three representative original
+records each. The inspection retained only playback date, normalized client,
+reported version, recording-ID status, and whether an account key was present:
+ListenBrainz 3 missing-ID records; Pano Scrobbler 3 missing; Navidrome 2 missing
+and 1 valid; ListenBrainz Android 3 missing; Web Scrobbler 3 missing. This supports
+the displayed client/version/identifier interpretation without exposing user names
+or account keys. These 15 records are representative evidence, not a claim that
+15 rows alone prove the aggregate counts, ownership, causation, or outreach
+feasibility. These records are from the original publisher subset and are not
+records behind the bundled live-app Shortlist. The complete privacy-preserving
+inspection is in the
+`record_inspection` field of `evidence/r4-original-audit.json`.
+
+For the bundled live-app sample, a separate inspection selected the first three
+sample rows encountered for each R7 opening-Shortlist client. It used
+`outreach-app/demo-input/listens_20260904.csv` (SHA-256
+`ac66335410c79c991c3b9609bbe0829789399be056652626119a5497bc84f0ee`) and retained
+only date, normalized client, reported version, recording-ID status, and boolean
+account-key presence. ListenBrainz's three inspected rows were missing-ID records
+with no reported version; Pano's three were missing-ID records with versions 4.42,
+4.42, and 4.38; Navidrome's three were valid-ID records with versions 0.62.0 and
+0.63.2. All nine had an account key present. This supports the interpretation of
+the actual bundled Shortlist rows without exposing user identifiers. The complete
+privacy-preserving sample inspection is in
+`evidence/r4-sample-record-inspection.json`.
+
+### Bundled course sample cross-check for the R7 demo
+
+The existing `scripts/validate_mvp.py` was run against the actual bundled
+21,276-row course sample with its full observed playback range (UTC 2005-02-13 to
+2026-09-03), importer exclusion enabled, minimum 100 accounts, and 50% reach
+weight. It independently parses the CSV and calculates counters, ranks, and exact
+scenario arithmetic, then compares them with the application's loaded results.
+It reproduced the R7 values:
+
+| R7 result | Direct CSV calculation | Application comparison | Difference | Status |
+|---|---:|---:|---:|---|
+| ListenBrainz rank / listens / affected / score / classification | 1 / 1,090 / 765 / 1.000000 / unknown | 1 / 1,090 / 765 / 1.000000 / unknown | 0 | PASS |
+| Pano Scrobbler rank / listens / distinct / affected / valid submitted MBIDs | 2 / 520 / 360 / 360 / 0 | 2 / 520 / 360 / 360 / 0 | 0 | PASS |
+| Navidrome rank / listens / distinct / affected / valid MBIDs / coverage | 3 / 889 / 719 / 318 / 469 / 52.7559% | 3 / 889 / 719 / 318 / 469 / 52.7559% | 0 | PASS |
+| Pano 1% scenario: approximate / achieved / minimum | 5 / 0.9615% / 6 | 5 / 0.9615% / 6 | 0 | PASS |
+| Navidrome 1% scenario: approximate / minimum | 0 / 0 | 0 / 0 | 0 | PASS |
+
+The script reported 21,276 source events, source SHA-256
+`ac66335410c79c991c3b9609bbe0829789399be056652626119a5497bc84f0ee`, four query
+checks passed, version and weekly checks passed for every default eligible client,
+and scenario checks passed at 1%, 75%, and 100%. This is a separate verification
+of the bundled sample values used in the R7 demo. It is not R4 independent evidence
+under the three final-product rules because `validate_mvp.py` imports application
+data-loading and calculation functions. The original-publisher audit above uses a
+separate calculator and a different 100,000-record input.
+
+This R4 check establishes parity between the independent calculation and the app
+when both use the stated 100,000-record subset from the original publisher archive.
+It does not establish that the public deployment's 21,276-row course sample has the
+same values as the full publisher dump, and it does not replace a full-dataset
+verification. The exact September course-sample source archive was no longer
+available at its publisher URL when checked, so the original-source subset is
+reported explicitly rather than being presented as the sample's hidden source.
+
 ## 4. Tests
 
 ### What the suite protects
