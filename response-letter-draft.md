@@ -58,8 +58,12 @@ The submitted letter is `response-letter.pdf`. This Markdown source preserves th
 
 **O9 — Several daily files.** We did not build a multi-day submission comparison for the final live app. The bundled input is a sample of one submission day, while the date filter selects playback dates, which can span years. Additional publisher daily files and a validated submission-day comparison would be needed before drawing a multi-day trend. See the opening sample-scope caption and `outreach-app/demo-input/README.md`.
 
-## Final hand-in verification boundary
+## Initial final hand-in verification boundary (before screenshots were supplied)
 
-The required case screenshots have not been replaced with a verified set from the final live deployment. The five supplied case PDFs preserve screenshots dated November 7–8; the supplemental screenshots in `validation.pdf` pp. 32–39 were not checked against the final deployment. The current audit did not obtain a screenshot for every case with that case's selections visible. A team member with normal access to the live app must capture those before claiming the case-evidence requirement is complete.
+At the time of the initial final hand-in audit, the required case screenshots had not been replaced with a verified set from the final live deployment. The five supplied case PDFs preserve screenshots dated November 7–8; the supplemental screenshots in `validation.pdf` pp. 32–39 were not checked against the final deployment. The audit had not obtained a screenshot for every case with that case's selections visible. The subsequent team-supplied screenshot set is documented below and on pp. 51–56.
 
 The supplied `demo.mov` is encoded at 568 × 320. No higher-resolution duplicate was found in the checked Desktop/Downloads/Movies locations; the second Desktop copy is byte-identical. Its text is small at normal playback size. Replace it with a higher-resolution original if one exists, or record a new version at a resolution that makes narrated results readable. The audio was not independently transcribed in this audit.
+
+## Supplemental final-live screenshot evidence
+
+After the final hand-in audit, the team supplied six Chrome screenshots captured on December 4 with the hosted app URL visible. The screenshots are included in `validation.pdf` pp. 51-56 and preserved in `evidence/final-live-screenshots/`. They show the opening shortlist and current screen states relevant to all five cases: Nora's two-client coverage comparison, Morgan's Pano version evidence, Alex's Navidrome version evidence, Ana's rank comparison across reach weights, and Rachel's ListenBrainz record with unknown classification. This supplements the November 7-8 screenshots in the original case PDFs. The captures were supplied by the team; the final audit environment did not independently interact with the hosted app.
