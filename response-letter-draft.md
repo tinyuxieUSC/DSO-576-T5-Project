@@ -57,3 +57,9 @@ The submitted letter is `response-letter.pdf`. This Markdown source preserves th
 **O8 — Layout polish.** We retained the scenario comparison table and the separate scenario chart. The table includes minimum additions, but we have not established that every column fits without horizontal scrolling at a 1,400-pixel window. We did not claim the requested layout change: users can scroll the table to the minimum-additions column. See Scenario comparison.
 
 **O9 — Several daily files.** We did not build a multi-day submission comparison for the final live app. The bundled input is a sample of one submission day, while the date filter selects playback dates, which can span years. Additional publisher daily files and a validated submission-day comparison would be needed before drawing a multi-day trend. See the opening sample-scope caption and `outreach-app/demo-input/README.md`.
+
+## Final hand-in verification boundary
+
+The required case screenshots have not been replaced with a verified set from the final live deployment. The five supplied case PDFs preserve screenshots dated November 7–8; the supplemental screenshots in `validation.pdf` pp. 32–39 were not checked against the final deployment. The current audit did not obtain a screenshot for every case with that case's selections visible. A team member with normal access to the live app must capture those before claiming the case-evidence requirement is complete.
+
+The supplied `demo.mov` is encoded at 568 × 320. No higher-resolution duplicate was found in the checked Desktop/Downloads/Movies locations; the second Desktop copy is byte-identical. Its text is small at normal playback size. Replace it with a higher-resolution original if one exists, or record a new version at a resolution that makes narrated results readable. The audio was not independently transcribed in this audit.

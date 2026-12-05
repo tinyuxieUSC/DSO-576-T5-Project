@@ -6,7 +6,7 @@ This app helps a MetaBrainz outreach coordinator decide which ListenBrainz submi
 
 **Live app:** [Client Metadata Outreach Prioritizer](https://appapppy-mdilrzqijilc29whq52tc2.streamlit.app/). The live deployment uses the repository’s `main` branch. The repository bundles the complete course sample of 21,276 events, with unused columns removed and account numbers consistently replaced. This is sampled submitted listening data, not all client users, a complete playback history, or the full raw dump. Counts, rates, eligibility, and rankings can differ from full-data results.
 
-The five supplied individual cases appear in full in Section 2. Their original observations are historical evidence and may describe earlier app versions. The final `demo.mov` is included at the repository root. A frame audit on December 4, 2026, confirmed a 277-second recording with the app, the README live URL in the browser bar, the opening 3,121 / 2,652 metrics, the scenario-comparison view, and the briefing view visible in sampled frames. The spoken narration was not independently transcribed. Direct access to the deployment from the final-audit environment did not return app content, so this document does not claim a current independent browser check of the live deployment.
+The five supplied individual cases appear in full in Section 2. Their original observations are historical evidence and may describe earlier app versions. The final `demo.mov` is included at the repository root. It is encoded at 568 × 320 pixels. A frame audit on December 4, 2026, confirmed a 277-second recording with the app, the README live URL in the browser bar, the opening 3,121 / 2,652 metrics, the scenario-comparison view, and the briefing view visible in sampled frames. Table text is small at normal playback size; no higher-resolution duplicate was found in the checked Desktop, Downloads, or Movies locations. The spoken narration was not independently transcribed. Direct access to the deployment from the final-audit environment did not return app content, so this document does not claim a current independent browser check of the live deployment.
 
 ## 1. Design
 
@@ -270,7 +270,7 @@ reported explicitly rather than being presented as the sample's hidden source.
 
 ### What the suite protects
 
-The suite uses hand-checkable fixtures, public-sample UI flows, independent audits and a simulated deployment update. The historical MVP run is recorded in `evidence/test-summary.json`: **31 passed, 1 skipped, 0 failures**. It used Python 3.14.7 and the new `uv.lock` environment. The skipped integration test requires a separately prepared full dataset; the deployed MVP uses the bundled sample. Full-data deployment and arbitrary concurrency are not claimed.
+The suite uses hand-checkable fixtures, public-sample UI flows, independent audits and a simulated deployment update. The **historical MVP baseline** is recorded in `evidence/test-summary.json`: **31 passed, 1 skipped, 0 failures**, from the November 9, 2026 checkout at commit `c9d8b0b` (Python 3.14.7). This is not the final-product test run. The final-product run is dated December 4, 2026, and its 41 passed / 1 skipped result is reported below and on page 50 of this PDF. The skipped integration test requires a separately prepared full dataset; the deployed MVP used the bundled sample. Full-data deployment and arbitrary concurrency are not claimed.
 
 | Risk or property | Test evidence | Why it matters |
 |---|---|---|
@@ -319,6 +319,8 @@ The README launch command was also started successfully with `uv run --locked st
 The 53-row R4 result in `evidence/r4-comparison.json` was checked against the committed independent audit, app capture, selection settings, and the R4 summary in this document. All 53 stored rows report PASS. The original 938 MB publisher archive and its extracted slice were not present in this checkout, so the raw-source audit was not rerun on December 4; use the publisher URL and commands in Part 3 to reproduce it.
 
 The hosted app could not be independently opened from this audit environment. A direct request redirected to Streamlit's internal `/-/login` path and then repeated redirects, without returning the app page. This does not establish that the public app requires sign-in; the team supplied current browser screenshots, and the video frame audit shows the app page. However, app interactions and current deployed results were not independently verified in this run.
+
+The five supplied case PDFs in pages 5–31 contain screenshots dated November 7–8, as stated on page 4. The supplemental screenshots on pages 32–39 provide follow-on evidence for some outcomes, but they are not a complete verified set of final-live-app case screenshots. For example, the shortlist in page 37 uses “Without usable MBID,” while the current app screenshot supplied by the team says “Without usable submitted MBID.” This audit did not obtain a final-live-app screenshot for every case with that case's selections visible. That final case-evidence check remains outstanding.
 
 ### Reproduce and interpret the evidence
 
