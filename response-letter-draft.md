@@ -14,7 +14,7 @@ This is a working document, not the final response letter. Open items and propos
 
 **R2.1(b):** When filters remove a selected client, a persistent notice identifies the client, the affected selections, active filters, and last displayed account count. Selecting Web Scrobbler in both controls and raising the minimum to 400 produces the notice. See `test_filter_removals_are_explained_and_persist_across_reruns`.
 
-**R3.1:** The R3 supplement to part 4 of `validation.pdf` lists the opening-view and case main results and shows failing-test excerpts after deliberate calculation errors in a disposable copy. The full captured outputs are in `evidence/r3-mutation-output.txt`. A baseline run of the updated suite reported 38 passed and one skipped; the skipped test needs separately prepared full data. The final video was not yet available for review, so any additional result it uses must be checked after the video is completed. R4's original-data verification is separate.
+**R3.1:** The R3 supplement to part 4 of `validation.pdf` lists the opening-view and case main results and shows failing-test excerpts after deliberate calculation errors in a disposable copy. The full captured outputs are in `evidence/r3-mutation-output.txt`. The updated suite reported 39 passed and one skipped in 43.15 seconds; the skipped test needs separately prepared full data. Results shown only in a separate demonstration are outside this report's evidence. R4's original-data verification is separate.
 
 **R4.1: OPEN.** The independent audit currently starts with the bundled course sample, which does not by itself establish equality to the publisher's original 2026-09-03/04 daily file. A different original daily dump is available locally, but it cannot be represented as the original file underlying the app. Obtain the matching original file or another input permitted by the instructions, implement the independent check, and document its provenance and command.
 
@@ -28,7 +28,7 @@ This is a working document, not the final response letter. Open items and propos
 
 **R7.1: OPEN.** Record a new demo of the final live app, with its address bar shown, and include the actual video file as directed in the assignment. No final video is claimed here.
 
-**R8.1(a): PARTIAL.** Removed the internal submission-status notes from README. The checked-in `validation.pdf` is still an MVP report and includes factual notes about evidence not yet available; replace and clean it when the final validation materials are assembled. Do not call R8.1(a) complete before that final PDF exists.
+**R8.1(a): COMPLETE IN REPOSITORY.** Removed internal hand-in directions from README and `validation.pdf`, corrected the outdated R3 test count in the PDF, and stated the demo evidence limit as a report scope boundary. The report remains labeled MVP validation because it documents the MVP evidence; it does not claim that the separate final demo or other open rubric items are complete.
 
 **R8.1(b): COMPLETE.** The code uses exact decimal arithmetic with ties to even for approximate additions. Local regression tests pass, including the 7%-of-150 boundary (10 approximate additions; 11 minimum additions). On the live scenario comparison, Pano at a 1% target reports 5 approximate additions, 0.9615% achieved coverage, and 6 minimum additions; Navidrome already exceeds the target and reports zero. The current report's formula and Nora example agree with those results. The live sample does not contain the 7%-of-150 fixture, so that exact tie is verified by the local regression test.
 

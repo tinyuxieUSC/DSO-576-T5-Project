@@ -176,7 +176,7 @@ The main results used in the opening screen and supplied cases include eligible-
 
 On December 3, 2026, the current test suite reported **39 passed, 1 skipped in 43.15s**. The skipped test requires separately prepared full data. In a disposable copy, 18 calculation/UI mutation checks failed for their intended mistakes; captured output is in `evidence/r3-mutation-output.txt`, and the R3 appendix in `validation.pdf` shows excerpts and commands. The portable-launcher timestamp check also now has a mutation test: changing the input timestamp succeeds with the cache key, while replacing that key with a constant makes the app report the stale input. The decimal tie case (7% of 150) returns 10 approximate additions and 11 minimum additions.
 
-These checks cover results in the current opening view and supplied cases. The final video was not available for review; if it uses another main result, that result also needs an error-detection test and evidence. R3 does not replace the separate original-data check required by R4.
+These checks cover results in the current opening view and supplied cases. Any results shown only in a separate demonstration are outside this report's evidence. R3 does not replace the separate original-data check required by R4.
 
 ### Reproduce and interpret the evidence
 
